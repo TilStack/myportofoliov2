@@ -5,7 +5,8 @@ export interface Inline { t: string; b?: boolean; i?: boolean; code?: boolean; h
 export type Block =
   | { type: 'p' | 'h2'; content: Inline[] }
   | { type: 'ul' | 'ol'; items: Inline[][] }
-  | { type: 'img'; src: string; alt: string };
+  | { type: 'img'; src: string; alt: string }
+  | { type: 'code'; text: string };
 
 export interface BlogPost {
   slug: string;
@@ -102,4 +103,49 @@ const otadex: BlogPost = {
   ],
 };
 
-export const BLOG_POSTS: BlogPost[] = [otadex];
+const methode: BlogPost = {
+  slug: 'de-l-idee-a-la-production-avec-l-ia',
+  title: "De l'idée à la production : crée ton application avec l'IA",
+  description: "L'IA écrit du code vite. Mais ton application vaut ce que tu décides avant, pendant et après.",
+  date: '2026-11-30',
+  readTime: 3,
+  cover: {"src": "images/blog/methode-couverture.webp", "alt": "Couverture : créer une app avec l'IA"},
+  ogImage: 'assets/og/blog/methode.jpg',
+  blocks: [
+    {"type": "p", "content": [{"t": "L'IA écrit du code vite. ⚡ Mais ton application vaut ce que tu décides avant, pendant et après."}]},
+    {"type": "p", "content": [{"t": "Le 28 novembre, pour ma quatrième année avec le "}, {"t": "DevFest Douala", "href": "https://gdg.community.dev/events/details/google-gdg-douala-presents-devfest-douala-2026-creer-securiser-faire-evoluer-les-developpeurs-et-les-createurs-a-lere-agentique/"}, {"t": ", j'ai "}, {"t": "retenu une méthode. La voici, avec la façon do"}, {"t": "nt je te propose de l'appliquer. Installe-toi. ☕"}]},
+    {"type": "img", "src": "images/blog/methode-devfest-2026.webp", "alt": "Au DevFest Douala 2026"},
+    {"type": "img", "src": "images/blog/methode-1-parcours.webp", "alt": "Les cinq étapes, de l'idée à la production"},
+    {"type": "h2", "content": [{"t": "💡 1. Une idée qui tient en une phrase"}]},
+    {"type": "p", "content": [{"t": "La règle"}, {"t": " : pas d'idée trop générale, pas de marché qui ne paie pas, et un seul facteur qui te différencie sans réduire ce marché."}]},
+    {"type": "img", "src": "images/blog/methode-2-idee.webp", "alt": "L'idée en une phrase à compléter"},
+    {"type": "p", "content": [{"t": "Mon conseil : écris « Pour [qui], qui [quel problème], mon application [quoi], et contrairement à [l'existant], elle [une seule différence]. » Puis fais-toi interroger :"}]},
+    {"type": "code", "text": "Voici mon idée : [phrase]. Interroge-moi, question par question, sur les utilisateurs,\nle paiement, les données, les cas d'erreur et la différence avec l'existant.\nEnsuite, écris SPEC.md. N'écris aucun code."},
+    {"type": "h2", "content": [{"t": "🥊 2. Challenge l'IA"}]},
+    {"type": "p", "content": [{"t": "La règle"}, {"t": " : demande-lui toutes les entrées possibles du produit, interdis-lui de te flatter, et vérifie qu'elle gère les erreurs et les échecs."}]},
+    {"type": "code", "text": "Ne me flatte pas. Lis SPEC.md et attaque-le.\nListe les entrées possibles : saisie vide, texte énorme, fautes, double clic, hors connexion,\nréseau lent, session expirée. Pour chacune, dis ce que voit l'utilisateur.\nDonne les trois raisons les plus probables d'un échec. Ne modifie encore aucun fichier."},
+    {"type": "img", "src": "images/blog/methode-3-echecs.webp", "alt": "Huit cas d'erreur à tester"},
+    {"type": "p", "content": [{"t": "Et quand elle répond « c'est fait », demande la preuve : le résultat du test ou une capture. 👀"}]},
+    {"type": "h2", "content": [{"t": "🎨 3. Challenge les interfaces"}]},
+    {"type": "p", "content": [{"t": "La règle"}, {"t": " : itère sur ce qu'il faut garder et ce qu'il ne faut pas faire, jusqu'à ce que l'IA suive ton style. Donne une référence et sois précis : « l'onglet actif est un hexagone, pas un cercle » vaut mieux que « rends ça plus joli »."}]},
+    {"type": "img", "src": "images/blog/barre-du-bas.webp", "alt": "La barre du bas d'OTADEX en trois versions"},
+    {"type": "h2", "content": [{"t": "🧱 4. Construis par petits pas"}]},
+    {"type": "ol", "items": [[{"t": "Une seule fonctionnalité à la fois."}], [{"t": "Un test ou une analyse du code."}], [{"t": "Un essai sur un téléphone ou un émulateur."}], [{"t": "Un enregistrement avec git."}]]},
+    {"type": "h2", "content": [{"t": "🔐 5. En production : garde tes clés"}]},
+    {"type": "p", "content": [{"t": "La règle"}, {"t": " : ne mets pas les clés dans l'application. Ce que tu livres peut être fouillé. Une clé secrète reste sur un serveur, et une clé exposée se remplace."}]},
+    {"type": "img", "src": "images/blog/methode-4-cles.webp", "alt": "La clé secrète reste sur le serveur"},
+    {"type": "p", "content": [{"t": "Le bonus ⚡", "b": true}, {"t": " : un cache réduit les tokens consommés quand ton application appelle une IA. Une question déjà traitée reçoit la réponse enregistrée."}]},
+    {"type": "img", "src": "images/blog/methode-5-cache.webp", "alt": "Le principe du cache de réponses"},
+    {"type": "h2", "content": [{"t": "🌀 L'exemple : OTADEX"}]},
+    {"type": "p", "content": [{"t": "OTADEX est mon encyclopédie de personnages d'animés, publiée sur Google Play (Flutter, Riverpod, go_router, Firebase). Je l'ai commencée seul, puis une IA est devenue mon partenaire. La méthode, je l'ai formulée après, au DevFest. Voici ce qu'OTADEX illustre :"}]},
+    {"type": "ul", "items": [[{"t": "L'idée", "b": true}, {"t": " : un personnage secondaire dont je ne trouvais pas le nom."}], [{"t": "Les cas d'échec", "b": true}, {"t": " : tout le monde ne sait pas écrire les noms japonais, donc la recherche pardonne les fautes."}], [{"t": "Les interfaces", "b": true}, {"t": " : la page de recherche, trop statique, a été refaite."}], [{"t": "Les limites", "b": true}, {"t": " : le quota gratuit de Firebase dépassé un jour, puis un cache de 24 heures."}], [{"t": "La publication", "b": true}, {"t": " : les nouveaux comptes personnels doivent réunir "}, {"t": "12 testeurs pendant 14 jours", "href": "https://support.google.com/googleplay/android-developer/answer/14151465"}, {"t": "."}]]},
+    {"type": "img", "src": "images/blog/recherche-avant-apres.webp", "alt": "La page de recherche d'OTADEX avant et après"},
+    {"type": "p", "content": [{"t": "Découvre "}, {"t": "OTADEX", "href": "https://otadex.tilstack.me"}, {"t": " et "}, {"t": "son histoire complète", "href": "https://tilstack.me/blog/otadex-de-l-idee-au-play-store"}, {"t": "."}]},
+    {"type": "h2", "content": [{"t": "🎒 À toi"}]},
+    {"type": "p", "content": [{"t": "Quelle étape sautes-tu le plus souvent ? Raconte-le-moi "}, {"t": "sur LinkedIn", "href": "https://www.linkedin.com/in/israel-tientcheu/"}, {"t": ". 👇"}]},
+    {"type": "p", "content": [{"t": "Israël Tientcheu, formateur chrétien et ingénieur logiciel.", "i": true}]},
+  ],
+};
+
+/** Du plus récent au plus ancien : le premier est « à la une » sur /blog. */
+export const BLOG_POSTS: BlogPost[] = [methode, otadex];

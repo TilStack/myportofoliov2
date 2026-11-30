@@ -50,6 +50,20 @@
   li { margin-bottom: $space-2; }
   a { color: var(--color-accent-text); text-decoration: underline; }
 
+  // Bloc de code (consignes à copier) : retour à la ligne pour rester lisible sur téléphone
+  &__code {
+    margin: 0 0 $space-6;
+    padding: $space-4;
+    border: 1px solid var(--color-border);
+    border-radius: $radius-md;
+    background: var(--color-surface);
+    font-size: $text-sm;
+    line-height: 1.6;
+    white-space: pre-wrap;
+
+    code { padding: 0; border: 0; background: none; font-size: inherit; }
+  }
+
   code {
     padding: 0 $space-1;
     border-radius: $radius-md;

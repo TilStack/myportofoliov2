@@ -39,6 +39,7 @@
                 }
               </ul>
             }
+            @case ('code') { <pre class="post__code"><code>{{ $any(block).text }}</code></pre> }
             @case ('img') {
               @let shot = image($any(block).src);
               <img class="post__img" [src]="shot.src" [attr.srcset]="shot.srcset" sizes="(min-width: 800px) 720px, 100vw"

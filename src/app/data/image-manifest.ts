@@ -34,6 +34,69 @@ export const IMAGE_MANIFEST: Record<string, ImageInfo> = {
       1600
     ]
   },
+  "images/blog/methode-1-parcours.webp": {
+    "w": 1280,
+    "h": 720,
+    "widths": [
+      480,
+      800,
+      1280
+    ]
+  },
+  "images/blog/methode-2-idee.webp": {
+    "w": 1280,
+    "h": 720,
+    "widths": [
+      480,
+      800,
+      1280
+    ]
+  },
+  "images/blog/methode-3-echecs.webp": {
+    "w": 1280,
+    "h": 720,
+    "widths": [
+      480,
+      800,
+      1280
+    ]
+  },
+  "images/blog/methode-4-cles.webp": {
+    "w": 1280,
+    "h": 720,
+    "widths": [
+      480,
+      800,
+      1280
+    ]
+  },
+  "images/blog/methode-5-cache.webp": {
+    "w": 1280,
+    "h": 720,
+    "widths": [
+      480,
+      800,
+      1280
+    ]
+  },
+  "images/blog/methode-couverture.webp": {
+    "w": 1200,
+    "h": 630,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "images/blog/methode-devfest-2026.webp": {
+    "w": 1280,
+    "h": 772,
+    "widths": [
+      480,
+      800,
+      1280
+    ]
+  },
   "images/blog/recherche-avant-apres.webp": {
     "w": 1068,
     "h": 1256,

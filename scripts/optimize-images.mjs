@@ -54,6 +54,14 @@ const JOBS = [
   { src: 'images/devfest/devfest-2026-groupe.webp', widths: [480, 800, 1280], q: 70 },
   { src: 'images/devfest/devfest-2026-stand.webp', widths: [480, 800, 1280], q: 70 },
   { src: 'images/devfest/devfest-2026-rencontres.webp', widths: [480, 800, 1280], q: 70 },
+  // Article de blog « de l'idée à la production »
+  { src: 'images/blog/methode-couverture.png', widths: [480, 800, 1280], q: 78 },
+  { src: 'images/blog/methode-devfest-2026.jpg', widths: [480, 800, 1280], q: 78 },
+  { src: 'images/blog/methode-1-parcours.png', widths: [480, 800, 1280], q: 78 },
+  { src: 'images/blog/methode-2-idee.png', widths: [480, 800, 1280], q: 78 },
+  { src: 'images/blog/methode-3-echecs.png', widths: [480, 800, 1280], q: 78 },
+  { src: 'images/blog/methode-4-cles.png', widths: [480, 800, 1280], q: 78 },
+  { src: 'images/blog/methode-5-cache.png', widths: [480, 800, 1280], q: 78 },
   // Article de blog OTADEX (captures avec du texte : qualité un peu plus haute)
   { src: 'images/blog/couverture-otadex.png', widths: [480, 960, 1600], q: 78 },
   { src: 'images/blog/accueil-otadex.png', widths: [480, 800, 1068], q: 78 },
@@ -98,7 +106,8 @@ for (const job of JOBS) {
 }
 
 // Images de partage fournies déjà en 1200×630 : simple conversion JPEG.
-for (const [src, out] of [['images/blog/couverture-otadex-partage-1200x630.png', 'assets/og/blog/otadex.jpg']]) {
+for (const [src, out] of [['images/blog/couverture-otadex-partage-1200x630.png', 'assets/og/blog/otadex.jpg'],
+  ['images/blog/methode-couverture.png', 'assets/og/blog/methode.jpg']]) {
   mkdirSync(dirname(join(PUBLIC, out)), { recursive: true });
   await sharp(join(SRC, src)).resize(1200, 630).jpeg({ quality: 84, mozjpeg: true }).toFile(join(PUBLIC, out));
   report.push({ file: out, kB: Math.round(statSync(join(PUBLIC, out)).size / 1024) });

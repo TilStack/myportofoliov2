@@ -40,7 +40,7 @@ export interface Article {
 // Uniquement des articles réellement écrits par Israel. Les articles d'exemple fictifs ont été retirés.
 const ARTICLES: Article[] = [
   // ── Articles publiés sur ce site (texte : data/blog.data.ts) ──
-  ...BLOG_POSTS.map((p): Article => ({
+  ...BLOG_POSTS.map((p, i): Article => ({
     id: p.slug,
     title: p.title,
     excerpt: p.description,
@@ -48,7 +48,7 @@ const ARTICLES: Article[] = [
     tags: [],
     date: new Date(p.date),
     source: 'local',
-    featured: true,
+    featured: i === 0,
     readTime: p.readTime,
   })),
   // ── Zerofiltre articles (real, published externally) ──
