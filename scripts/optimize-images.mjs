@@ -48,6 +48,12 @@ const JOBS = [
   { src: 'images/projects/levefly-1.png', widths: [400], q: 80, og: 'levefly' },
   { src: 'images/projects/cagnotte-1.png', widths: [640, 1200], q: 74, og: 'mycagnotte' },
   { src: 'images/projects/pokemon-1.png', widths: [640, 1200], q: 74, og: 'mypokemon' },
+  // À propos — participations au DevFest Douala
+  { src: 'images/devfest/devfest-2023-conference.webp', widths: [480, 800, 1280], q: 70 },
+  { src: 'images/devfest/devfest-2025.webp', widths: [480, 800, 1280], q: 70 },
+  { src: 'images/devfest/devfest-2026-groupe.webp', widths: [480, 800, 1280], q: 70 },
+  { src: 'images/devfest/devfest-2026-stand.webp', widths: [480, 800, 1280], q: 70 },
+  { src: 'images/devfest/devfest-2026-rencontres.webp', widths: [480, 800, 1280], q: 70 },
   // Article de blog OTADEX (captures avec du texte : qualité un peu plus haute)
   { src: 'images/blog/couverture-otadex.png', widths: [480, 960, 1600], q: 78 },
   { src: 'images/blog/accueil-otadex.png', widths: [480, 800, 1068], q: 78 },

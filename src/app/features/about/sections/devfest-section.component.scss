@@ -1,0 +1,44 @@
+@use '../../../../assets/styles/variables' as *;
+@use '../../../../assets/styles/mixins' as *;
+
+.devfest {
+  &__list {
+    list-style: none;
+    margin: $space-8 0 0;
+    padding: 0;
+    display: grid;
+    gap: $space-12;
+  }
+
+  &__edition {
+    border-left: 3px solid $color-accent;
+    padding-left: $space-4;
+
+    @include md { padding-left: $space-8; }
+  }
+
+  &__year {
+    margin: 0 0 $space-2;
+    font-family: $font-display;
+    font-size: $text-2xl;
+    font-weight: $font-black;
+    color: var(--color-text);
+  }
+
+  &__text { margin: 0 0 $space-4; color: var(--color-text-muted); line-height: 1.7; }
+
+  &__photos {
+    display: grid;
+    gap: $space-4;
+    max-width: 720px;
+
+    img { display: block; width: 100%; height: auto; border-radius: $radius-xl; }
+
+    // 2026 : la photo de groupe sur toute la largeur, les deux portraits côte à côte
+    &--many {
+      grid-template-columns: repeat(2, 1fr);
+
+      img:first-child { grid-column: 1 / -1; }
+    }
+  }
+}

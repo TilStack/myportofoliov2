@@ -52,6 +52,51 @@ export const IMAGE_MANIFEST: Record<string, ImageInfo> = {
       1284
     ]
   },
+  "images/devfest/devfest-2023-conference.webp": {
+    "w": 1280,
+    "h": 960,
+    "widths": [
+      480,
+      800,
+      1280
+    ]
+  },
+  "images/devfest/devfest-2025.webp": {
+    "w": 1280,
+    "h": 853,
+    "widths": [
+      480,
+      800,
+      1280
+    ]
+  },
+  "images/devfest/devfest-2026-groupe.webp": {
+    "w": 1280,
+    "h": 720,
+    "widths": [
+      480,
+      800,
+      1280
+    ]
+  },
+  "images/devfest/devfest-2026-rencontres.webp": {
+    "w": 811,
+    "h": 1077,
+    "widths": [
+      480,
+      800,
+      811
+    ]
+  },
+  "images/devfest/devfest-2026-stand.webp": {
+    "w": 811,
+    "h": 1077,
+    "widths": [
+      480,
+      800,
+      811
+    ]
+  },
   "images/formateur.webp": {
     "w": 1280,
     "h": 720,

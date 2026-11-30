@@ -1,0 +1,24 @@
+<section class="devfest section" aria-labelledby="devfest-title">
+  <div class="container">
+    <div class="fade-up" appFadeOnScroll>
+      <h2 id="devfest-title" class="section__title">{{ tr({ fr: 'Mes DevFest Douala', en: 'My DevFest Douala years' }) }}</h2>
+      <p class="section__subtitle">{{ tr({ fr: 'Chaque édition, un pas de plus dans la tech.', en: 'Each edition, one step further in tech.' }) }}</p>
+    </div>
+
+    <ol class="devfest__list">
+      @for (edition of editions; track edition.year) {
+        <li class="devfest__edition fade-up" appFadeOnScroll>
+          <h3 class="devfest__year">{{ edition.year }}</h3>
+          <p class="devfest__text">{{ tr(edition.text) }}</p>
+          <div class="devfest__photos" [class.devfest__photos--many]="edition.photos.length > 1">
+            @for (p of edition.photos; track p.src) {
+              @let img = image(p.src);
+              <img [src]="p.src" [attr.srcset]="img.srcset" sizes="(min-width: 768px) 640px, 100vw"
+                   [width]="img.width" [height]="img.height" [alt]="tr(p.alt)" loading="lazy" />
+            }
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
