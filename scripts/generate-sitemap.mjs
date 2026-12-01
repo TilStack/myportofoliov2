@@ -36,6 +36,7 @@ const SOURCES = {
   '/boutique': [`${APP}/features/boutique`, `${APP}/shared/components/shop-section`, `${APP}/data/products.data.ts`],
   '/blog':    [`${APP}/features/blog`],
   '/quotes':  [`${APP}/features/quotes`],
+  '/affiches': [`${APP}/features/posters`, `${APP}/data/posters.data.ts`],
   '/contact': [`${APP}/features/contact`],
 };
 const PROJECT_SOURCES = [`${APP}/features/projects/project-detail`, `${APP}/data/projects.data.ts`];

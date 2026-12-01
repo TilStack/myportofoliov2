@@ -48,6 +48,12 @@ export const routes: Routes = [
       import('./features/blog/blog-article/blog-article.component').then((m) => m.BlogArticleComponent),
   },
   {
+    path: 'affiches',
+    loadComponent: () =>
+      import('./features/posters/posters.component').then((m) => m.PostersComponent),
+    data: { seo: SEO.posters },
+  },
+  {
     path: 'quotes',
     loadComponent: () =>
       import('./features/quotes/quotes.component').then(

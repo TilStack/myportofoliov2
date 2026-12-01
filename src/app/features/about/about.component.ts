@@ -19,6 +19,7 @@ import { MULTIMEDIA_SKILLS, SKILL_LAYERS, TECH_LOGOS } from '../../data/skills.d
 import { CareerSectionComponent } from './sections/career-section.component';
 import { TeachingSectionComponent } from './sections/teaching-section.component';
 import { DevfestSectionComponent } from './sections/devfest-section.component';
+import { PostersSectionComponent } from './sections/posters-section.component';
 import { IconComponent, IconName } from '../../shared/components/icon/icon.component';
 
 interface Bilingual { fr: string; en: string; }
@@ -49,7 +50,7 @@ interface TravelImage {
 @Component({
   selector: 'app-about',
   standalone: true,
-  imports: [FadeOnScrollDirective, NgOptimizedImage, CareerSectionComponent, TeachingSectionComponent, DevfestSectionComponent, IconComponent, PresenterComponent],
+  imports: [FadeOnScrollDirective, NgOptimizedImage, CareerSectionComponent, TeachingSectionComponent, DevfestSectionComponent, PostersSectionComponent, IconComponent, PresenterComponent],
   templateUrl: './about.component.html',
   styleUrl: './about.component.scss',
 })

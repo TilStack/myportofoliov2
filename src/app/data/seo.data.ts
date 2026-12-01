@@ -39,6 +39,12 @@ export const SEO = {
       'Ressources numériques pour les enseignants : 10 prompts IA pour générer des épreuves (BEPC, Probatoire, BAC) et la formation en ligne Prof 2.0, par TIENTCHEU Israel.',
     path: '/boutique',
   },
+  posters: {
+    title: titled('Affiches'),
+    description:
+      'Les affiches d’événements réalisées par TIENTCHEU Israel, regroupées par événement : soirée Tout en blanc, casting du défilé et table ronde.',
+    path: '/affiches',
+  },
   quotes: {
     title: titled('Citations'),
     description:

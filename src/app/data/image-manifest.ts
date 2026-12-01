@@ -8,6 +8,159 @@ export interface ImageInfo {
 }
 
 export const IMAGE_MANIFEST: Record<string, ImageInfo> = {
+  "images/affiches/blanc-couleur-a.webp": {
+    "w": 1440,
+    "h": 1800,
+    "widths": [
+      360,
+      720,
+      1440
+    ]
+  },
+  "images/affiches/blanc-couleur-b.webp": {
+    "w": 1440,
+    "h": 1800,
+    "widths": [
+      360,
+      720,
+      1440
+    ]
+  },
+  "images/affiches/blanc-couleur-c.webp": {
+    "w": 1440,
+    "h": 1800,
+    "widths": [
+      360,
+      720,
+      1440
+    ]
+  },
+  "images/affiches/blanc-couleur-d.webp": {
+    "w": 1440,
+    "h": 1800,
+    "widths": [
+      360,
+      720,
+      1440
+    ]
+  },
+  "images/affiches/blanc-couleur-e.webp": {
+    "w": 1440,
+    "h": 1800,
+    "widths": [
+      360,
+      720,
+      1440
+    ]
+  },
+  "images/affiches/blanc-couleur-f.webp": {
+    "w": 1440,
+    "h": 1800,
+    "widths": [
+      360,
+      720,
+      1440
+    ]
+  },
+  "images/affiches/blanc-festival-or.webp": {
+    "w": 1440,
+    "h": 1800,
+    "widths": [
+      360,
+      720,
+      1440
+    ]
+  },
+  "images/affiches/blanc-modele-1.webp": {
+    "w": 1440,
+    "h": 1800,
+    "widths": [
+      360,
+      720,
+      1440
+    ]
+  },
+  "images/affiches/blanc-modele-2.webp": {
+    "w": 1440,
+    "h": 1800,
+    "widths": [
+      360,
+      720,
+      1440
+    ]
+  },
+  "images/affiches/blanc-modele-3.webp": {
+    "w": 1440,
+    "h": 1800,
+    "widths": [
+      360,
+      720,
+      1440
+    ]
+  },
+  "images/affiches/blanc-modele-4.webp": {
+    "w": 1440,
+    "h": 1800,
+    "widths": [
+      360,
+      720,
+      1440
+    ]
+  },
+  "images/affiches/blanc-principal.webp": {
+    "w": 1440,
+    "h": 1800,
+    "widths": [
+      360,
+      720,
+      1440
+    ]
+  },
+  "images/affiches/casting-deux-femmes.webp": {
+    "w": 1440,
+    "h": 1800,
+    "widths": [
+      360,
+      720,
+      1440
+    ]
+  },
+  "images/affiches/casting-duo.webp": {
+    "w": 1440,
+    "h": 1800,
+    "widths": [
+      360,
+      720,
+      1440
+    ]
+  },
+  "images/affiches/casting-homme.webp": {
+    "w": 1440,
+    "h": 1800,
+    "widths": [
+      360,
+      720,
+      1440
+    ]
+  },
+  "images/affiches/casting-trio.webp": {
+    "w": 1440,
+    "h": 1800,
+    "widths": [
+      360,
+      720,
+      1440
+    ]
+  },
+  "images/affiches/table-ronde.webp": {
+    "w": 1440,
+    "h": 1440,
+    "widths": [
+      360,
+      720,
+      1440
+    ]
+  },
   "images/blog/accueil-otadex.webp": {
     "w": 1068,
     "h": 1186,

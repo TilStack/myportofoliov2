@@ -1,0 +1,82 @@
+@use '../../../assets/styles/variables' as *;
+
+.posters {
+  min-height: 100svh;
+  padding-top: calc(#{$navbar-height} + #{$space-8});
+  padding-bottom: $space-16;
+
+  &__back { display: inline-block; margin-bottom: $space-6; font-weight: $font-semibold; color: var(--color-text-muted); }
+
+  &__title {
+    margin: 0;
+    font-family: $font-display;
+    font-size: clamp($text-3xl, 6vw, $text-5xl);
+    font-weight: $font-black;
+    color: var(--color-text);
+  }
+
+  &__event { margin-top: $space-12; }
+
+  &__event-title {
+    margin: 0 0 $space-2;
+    font-family: $font-display;
+    font-size: $text-2xl;
+    font-weight: $font-black;
+    color: var(--color-text);
+  }
+
+  &__text { margin: 0 0 $space-2; max-width: 640px; color: var(--color-text-muted); line-height: 1.7; }
+  &__ai { margin: 0 0 $space-6; font-size: $text-xs; font-weight: $font-semibold; color: var(--color-accent-text); }
+
+  &__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: $space-4;
+    align-items: start;
+    grid-template-columns: repeat(2, 1fr);
+
+    @media (min-width: 640px) { grid-template-columns: repeat(3, 1fr); }
+    @media (min-width: 1024px) { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  &__item {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: $radius-md;
+    overflow: hidden;
+    background: none;
+    cursor: zoom-in;
+
+    img { display: block; width: 100%; height: auto; }
+  }
+
+  &__lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: $space-4;
+    background: rgba(0, 0, 0, 0.9);
+    cursor: zoom-out;
+
+    img { max-width: 100%; max-height: calc(100svh - #{$space-8}); object-fit: contain; }
+  }
+
+  &__close {
+    position: absolute;
+    top: $space-4;
+    right: $space-4;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #000;
+    cursor: pointer;
+  }
+}

@@ -70,6 +70,28 @@ const JOBS = [
   { src: 'images/blog/barre-du-bas.png', widths: [480, 960], q: 78 },
 ];
 
+// Affiches (page /affiches) : un nom par fichier de assets-src/images/affiches/ (.jpg)
+const AFFICHES = [
+  'blanc-principal',
+  'blanc-festival-or',
+  'blanc-modele-1',
+  'blanc-modele-2',
+  'blanc-modele-3',
+  'blanc-modele-4',
+  'blanc-couleur-a',
+  'blanc-couleur-b',
+  'blanc-couleur-c',
+  'blanc-couleur-d',
+  'blanc-couleur-e',
+  'blanc-couleur-f',
+  'casting-duo',
+  'casting-deux-femmes',
+  'casting-trio',
+  'casting-homme',
+  'table-ronde',
+];
+JOBS.push(...AFFICHES.map(n => ({ src: `images/affiches/${n}.jpg`, widths: [360, 720, 1440], q: 76 })));
+
 const NAVY = '#14213D';
 const manifest = {};
 const report = [];
