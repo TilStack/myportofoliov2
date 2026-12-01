@@ -14,6 +14,7 @@ const projectsSrc = read('src/app/data/projects.data.ts');
 const hiddenSlugs = [...projectsSrc.matchAll(/slug:\s*'([^']+)',\s*hidden:\s*true/g)].map(m => m[1]);
 
 const results = [];
+const warnings = [];
 const check = async (name, fn) => { try { await fn(); results.push({ name, ok: true }); } catch (e) { results.push({ name, ok: false, error: e.message.split('\n')[0] }); } };
 
 // --- Lecture du HTML pré-rendu -------------------------------------------------------------
@@ -91,9 +92,9 @@ await check('JSON-LD : chaque bloc est du JSON parsable avec @context schema.org
 });
 const home = pages.find(p => p.route === '/');
 // Produits et prix lus dans la source (products.data.ts) : le balisage et le texte visible doivent en dériver.
-const productsSrc = read('src/app/data/products.data.ts');
-const products = [...productsSrc.matchAll(/id: '(prd_\w+)',\s*name: '((?:[^'\\]|\\.)*)',[\s\S]*?url: '([^']+)',\s*image: '([^']+)',\s*price: \{ amount: (\d+), currency: 'XAF', compareAt: (\d+)/g)]
-  .map(m => ({ id: m[1], name: m[2].replace(/\\'/g, "'"), url: m[3], image: m[4], amount: Number(m[5]), compareAt: Number(m[6]) }));
+// Le module est importé (Node ≥ 22.18 retire les types) : un champ ou un commentaire ajouté à un produit ne casse rien.
+const { PRODUCTS } = await import('../src/app/data/products.data.ts');
+const products = PRODUCTS.map(({ id, name, url, image, price }) => ({ id, name, url, image, amount: price.amount, compareAt: price.compareAt }));
 // Prix tel qu'affiché, comparé sur du texte décodé où l'espace insécable (&nbsp;) est normalisée en espace.
 const fmt = n => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} XAF`;
 const text = html => unescape(html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ')).replace(/\s+/g, ' ');
@@ -141,11 +142,13 @@ await check('/boutique : h1, description, produits en liste avec CTA', () => {
   assert.equal((boutique.html.match(/class="cta product__cta"/g) ?? []).length, products.length);
   assert.match(boutique.html, /rel="noopener"/);
 });
-await check('/projects/otadex : bloc Abonnements, 4 plans avec prix, CTA inactif tant que l\'URL manque, statut Play Store', () => {
+await check('/projects/otadex : bloc Abonnements, 4 plans avec prix, CTA inactif tant que l\'URL manque, app disponible sur le Play Store', () => {
   const o = pages.find(p => p.route === '/projects/otadex').html;
   assert.match(o, />\s*Abonnements\s*</);
   for (const n of [2000, 5000, 21600, 54000]) assert.ok(text(o).includes(fmt(n)), `plan ${n}`);
-  assert.ok(o.includes('Bientôt sur le Play Store'));
+  assert.ok(o.includes('Disponible sur le Play Store'));
+  assert.ok(!o.includes('Bientôt sur le Play Store'), 'ancien statut encore affiché');
+  assert.ok(o.includes('href="https://play.google.com/store/apps/details?id=com.otadex.otadex"'), 'lien Play Store');
   assert.ok(/store\.tilstack\.me\/(?!prd_)/.test(o) === false, 'lien boutique inventé');
   assert.match(o, /<span(?=[^>]*aria-disabled="true")(?=[^>]*cta--disabled)[^>]*>/);
 });
@@ -264,7 +267,11 @@ await check('routes publiques : statut 200 et HTML pré-rendu', async () => {
 await check('/admin : 200 (coquille client) avec X-Robots-Tag noindex', async () => {
   const r = await get('/admin');
   assert.equal(r.status, 200);
-  assert.match(r.headers.get('x-robots-tag') ?? '', /noindex/);
+  // Sous Windows, l'émulateur n'applique aucun en-tête de firebase.json (superstatic → minimatch lit les « \ » des
+  // motifs comme des échappements). On ne saute l'assertion que dans ce cas ; la règle reste vérifiée dans firebase.json.
+  const emulatorHeaders = (await get('/')).headers.get('cache-control') !== null;
+  if (emulatorHeaders || process.platform !== 'win32') assert.match(r.headers.get('x-robots-tag') ?? '', /noindex/);
+  else warnings.push(`/admin : X-Robots-Tag non vérifié en HTTP (émulateur Windows). Après déploiement : curl -I ${SITE_URL}/admin`);
   assert.ok(!(await r.text()).includes('<h1'), 'aucun contenu admin pré-rendu');
 });
 await check('sitemap.xml et robots.txt servis', async () => {
@@ -274,5 +281,6 @@ await check('sitemap.xml et robots.txt servis', async () => {
 
 const failed = results.filter(r => !r.ok);
 for (const r of results) console.log(r.ok ? '✓' : '✗', r.name, r.ok ? '' : `\n    ${r.error}`);
+for (const w of warnings) console.log('⚠', w);
 console.log(`\n${results.length - failed.length}/${results.length} réussis`);
 process.exit(failed.length ? 1 : 0);
