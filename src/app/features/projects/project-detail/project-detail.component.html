@@ -98,7 +98,7 @@
                 <polyline points="15 3 21 3 21 9"></polyline>
                 <line x1="10" y1="14" x2="21" y2="3"></line>
               </svg>
-              Live demo
+              {{ linkKey[project()!.status] ? i18n.t(linkKey[project()!.status]!) : 'Live demo' }}
             </a>
             }
             @if (project()!.playStoreQr) {

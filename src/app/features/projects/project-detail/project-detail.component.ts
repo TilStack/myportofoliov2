@@ -6,7 +6,7 @@ import { map } from 'rxjs/operators';
 import { ProjectOffersComponent } from '../../../shared/components/project-offers/project-offers.component';
 import { I18nService } from '../../../core/services/i18n.service';
 import { SeoService } from '../../../core/services/seo.service';
-import { STATUS_KEY, VISIBLE_PROJECTS, Project } from '../../../data/projects.data';
+import { STATUS_KEY, LINK_KEY, VISIBLE_PROJECTS, Project } from '../../../data/projects.data';
 import { SEO, projectImage, projectSeo } from '../../../data/seo.data';
 import { DEFAULT_OG_IMAGE } from '../../../data/site.data';
 import { absoluteUrl, projectSchema } from '../../../data/structured-data';
@@ -23,6 +23,7 @@ export class ProjectDetailComponent {
   readonly i18n = inject(I18nService);
   private readonly seo = inject(SeoService);
   readonly statusKey = STATUS_KEY;
+  readonly linkKey = LINK_KEY;
 
   private readonly slug = toSignal(
     inject(ActivatedRoute).paramMap.pipe(map(params => params.get('slug'))),

@@ -14,13 +14,14 @@ export interface Contributor {
 }
 
 /** Catégorie d'un projet (page Projets). `school` : projets scolaires / d'enseignement. */
-export type ProjectCategory = 'personal' | 'team' | 'school';
+export type ProjectCategory = 'personal' | 'team' | 'school' | 'skill';
 
 /** Clé de traduction (I18nService) du titre de chaque catégorie, dans l'ordre d'affichage. */
 export const CATEGORY_KEYS: Record<ProjectCategory, string> = {
   personal: 'projects.catPersonal',
   team: 'projects.catTeam',
   school: 'projects.catSchool',
+  skill: 'projects.catSkill',
 };
 
 export interface Project {
@@ -34,7 +35,7 @@ export interface Project {
   /** Logo du projet (carré, fond blanc) : remplace le croquis sur la carte et la fenêtre. */
   logo?: string;
   company: string;
-  status: 'finished' | 'in-progress' | 'coming-soon' | 'on-play-store';
+  status: 'finished' | 'in-progress' | 'coming-soon' | 'on-play-store' | 'on-chariow' | 'on-github' | 'not-online';
   /** Début du projet, « AAAA-MM » (affiché « Depuis … » sur la carte). Absent : rien n'est affiché. */
   startedAt?: string;
   tech: string[];
@@ -62,6 +63,18 @@ export const STATUS_KEY: Record<Project['status'], string> = {
   'in-progress': 'projects.inProgress',
   'coming-soon': 'projects.comingSoonPlay',
   'on-play-store': 'projects.availablePlay',
+  'on-chariow': 'projects.onChariow',
+  'on-github': 'projects.onGithub',
+  'not-online': 'projects.notOnline',
+};
+
+/** Statuts « terminé et disponible » : pastille fixe (pas la pastille animée des projets en cours). */
+export const DONE_STATUSES: Project['status'][] = ['finished', 'on-chariow', 'on-github'];
+
+/** Libellé du bouton vers `liveUrl` quand ce n'est pas un site (skills sur Chariow ou GitHub). */
+export const LINK_KEY: Partial<Record<Project['status'], string>> = {
+  'on-chariow': 'projects.viewChariow',
+  'on-github': 'projects.viewGithub',
 };
 
 export const ISRAEL: Contributor = {
@@ -105,6 +118,9 @@ export const DANIEL: Contributor = {
 
 // TODO(israel): projets scolaires / d'enseignement (ex. projets d'étudiants encadrés) : aucun n'est renseigné, la
 // catégorie « school » reste donc masquée tant qu'elle est vide.
+/** Israel est l'auteur de chaque skill. */
+const SKILL_AUTHOR: Contributor = { ...ISRAEL, roleEn: 'Creator', roleFr: 'Créateur' };
+
 export const PROJECTS: Project[] = [
   {
     id: 1,
@@ -303,6 +319,80 @@ export const PROJECTS: Project[] = [
       "OuestInvest237 est une plateforme B2B qui met en relation les entreprises de la région de l'Ouest du Cameroun et les investisseurs (pilote : Bafoussam). Les entreprises publient un profil vérifié progressivement ; les investisseurs décrivent ce qu'ils recherchent, et la plateforme suggère des correspondances et facilite la prise de contact. Elle est construite en collaboration avec les entreprises et les investisseurs de la région. Elle est en cours de développement ; une version est déjà en ligne, mais son lien est privé et n'est pas diffusé publiquement.",
     contributors: [{ ...ISRAEL, roleEn: 'Developer', roleFr: 'Développeur' }],
     images: ['images/projects/ouestinvest-logo.webp'], // logo en attendant les vraies captures — TODO(israel)
+  },
+  // ── Skills Claude créés par Israel ──
+  // Où trouver chaque skill : `liveUrl` + statut `on-chariow` / `on-github`, ou `not-online` tant qu'il n'est pas publié.
+  // TODO(israel): confirmer où se trouvent ces skills (seul Remotion, sur Chariow, est vérifié).
+  {
+    id: 10,
+    slug: 'remotion-video-studio',
+    category: 'skill',
+    name: 'Remotion Video Studio',
+    icon: '🎬',
+    company: 'Skill Claude',
+    status: 'on-chariow',
+    liveUrl: 'https://store.tilstack.me/prd_t6xzuw62',
+    tech: ['Claude', 'Remotion', 'React'],
+    descEn: 'A Claude skill that creates animated videos from a plain description: characters, voice-over and subtitles, exported as MP4.',
+    descFr: "Un skill Claude qui crée des vidéos animées à partir d'une simple description : personnages, voix off et sous-titres, exportées en MP4.",
+    detailEn:
+      'Remotion Video Studio is a Claude skill I created. From a brief and a few images, it builds animated videos with Remotion (React): characters and their poses, voice-over, word-by-word subtitles, music and transitions, in vertical or horizontal format, then exports them as MP4. It is sold on my Chariow store.',
+    detailFr:
+      "Remotion Video Studio est un skill Claude que j'ai créé. À partir d'un brief et de quelques images, il fabrique des vidéos animées avec Remotion (React) : personnages et poses, voix off, sous-titres mot par mot, musique et transitions, au format vertical ou horizontal, puis les exporte en MP4. Il est en vente sur ma boutique Chariow.",
+    contributors: [SKILL_AUTHOR],
+  },
+  {
+    id: 11,
+    slug: 'retouche-photo-pro',
+    category: 'skill',
+    name: 'Retouche photo pro',
+    icon: '📸',
+    company: 'Skill Claude',
+    status: 'not-online',
+    startedAt: '2026-11',
+    tech: ['Claude', 'Python'],
+    descEn: 'A Claude skill that retouches and harmonises photos in batches, driven by what the client asks for.',
+    descFr: "Un skill Claude qui retouche et harmonise des photos par lot, piloté par ce que demande le client.",
+    detailEn:
+      "Retouche photo pro is a Claude skill I created to retouch and harmonise photos in batches. It starts with a questionnaire about the client's needs, shows a preview to approve, then applies soft skin retouching that keeps the texture, colour grading, true black and white, discreet brightening of dark faces, and banners, logos and text. It is not online yet.",
+    detailFr:
+      "Retouche photo pro est un skill Claude que j'ai créé pour retoucher et harmoniser des photos par lot. Il commence par un questionnaire sur les besoins du client, montre un aperçu à valider, puis applique une retouche douce de la peau qui garde la texture, un étalonnage, un vrai noir et blanc, un éclaircissement discret des visages sombres, et la pose de bandeaux, logos et textes. Il n'est pas encore en ligne.",
+    contributors: [SKILL_AUTHOR],
+  },
+  {
+    id: 12,
+    slug: 'flyer-pro',
+    category: 'skill',
+    name: 'Flyer pro',
+    icon: '🖼️',
+    company: 'Skill Claude',
+    status: 'not-online',
+    startedAt: '2026-11',
+    tech: ['Claude', 'Python'],
+    descEn: 'A Claude skill that designs event flyers and posters from a brief, portraits and inspiration templates.',
+    descFr: "Un skill Claude qui conçoit des flyers et affiches d'événement à partir d'un brief, de portraits et de modèles d'inspiration.",
+    detailEn:
+      'Flyer pro is a Claude skill I created to design event flyers and posters from a brief, photos of people and inspiration templates. It offers five ready-made layouts, cuts out portraits, makes colour variants and can reproduce the layout of any template. It is not online yet.',
+    detailFr:
+      "Flyer pro est un skill Claude que j'ai créé pour concevoir des flyers et affiches d'événement à partir d'un brief, de photos de personnes et de modèles d'inspiration. Il propose cinq mises en page prêtes, détoure les portraits, crée des variantes de couleur et peut reproduire la mise en page de n'importe quel modèle. Il n'est pas encore en ligne.",
+    contributors: [SKILL_AUTHOR],
+  },
+  {
+    id: 13,
+    slug: 'correction-examens-info',
+    category: 'skill',
+    name: 'Correction d’épreuves d’informatique',
+    icon: '📝',
+    company: 'Skill Claude',
+    status: 'not-online',
+    tech: ['Claude', 'PDF'],
+    descEn: 'A Claude skill that corrects computer science exam papers for Cameroonian secondary education and produces a detailed answer key.',
+    descFr: "Un skill Claude qui corrige des épreuves d'informatique de l'enseignement secondaire camerounais et produit un corrigé détaillé.",
+    detailEn:
+      'This Claude skill corrects computer science exam papers (algorithmics, information systems, databases, networks) for Cameroonian secondary education. From a Word or PDF paper, it produces a professional PDF answer key in French, structured like an official one, with a detailed explanation for each question. It is not online yet.',
+    detailFr:
+      "Ce skill Claude corrige des épreuves d'informatique (algorithmique, systèmes d'information, bases de données, réseaux) de l'enseignement secondaire camerounais. À partir d'une épreuve en Word ou PDF, il produit un corrigé PDF professionnel en français, structuré comme un corrigé officiel, avec une explication détaillée pour chaque question. Il n'est pas encore en ligne.",
+    contributors: [SKILL_AUTHOR],
   },
 ];
 

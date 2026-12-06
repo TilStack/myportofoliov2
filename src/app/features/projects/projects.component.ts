@@ -4,7 +4,7 @@ import { Component, HostListener, computed, inject, signal } from '@angular/core
 import { RouterLink } from '@angular/router';
 import { FadeOnScrollDirective } from '../../shared/directives/fade-on-scroll.directive';
 import { I18nService } from '../../core/services/i18n.service';
-import { CATEGORY_KEYS, Contributor, STATUS_KEY, VISIBLE_PROJECTS, Project, ProjectCategory } from '../../data/projects.data';
+import { CATEGORY_KEYS, Contributor, STATUS_KEY, LINK_KEY, DONE_STATUSES, VISIBLE_PROJECTS, Project, ProjectCategory } from '../../data/projects.data';
 import { ProjectIconComponent } from '../../shared/components/project-icon/project-icon.component';
 import { responsiveImage } from '../../shared/utils/responsive-image';
 
@@ -20,6 +20,8 @@ export class ProjectsComponent {
 
   readonly i18n = inject(I18nService);
   readonly statusKey = STATUS_KEY;
+  readonly linkKey = LINK_KEY;
+  readonly done = (status: Project['status']) => DONE_STATUSES.includes(status);
   readonly projects = VISIBLE_PROJECTS;
 
   /** Filtre actif : toutes les catégories ou une seule. */
