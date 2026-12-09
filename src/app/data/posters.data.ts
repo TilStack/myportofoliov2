@@ -10,6 +10,16 @@ export interface PosterEvent { id: string; title: Text; text: Text; ai: boolean;
 
 export const POSTER_EVENTS: PosterEvent[] = [
   {
+    id: "nouvel-an-solidaire",
+    title: {"fr": "Nouvel An Solidaire", "en": "Solidarity New Year"},
+    text: {"fr": "Appel à collecte de dons pour les personnes vulnérables, à Bafoussam, jusqu’au 26 décembre 2026. Deux versions : dégradé et zigzag. Les contacts de paiement sont masqués ici.", "en": "Donation drive for vulnerable people in Bafoussam, until 26 December 2026. Two versions: gradient and zigzag. Payment contacts are hidden here."},
+    ai: true,
+    posters: [
+      {"src": "images/affiches/nouvel-an-degrade.webp", "alt": {"fr": "Nouvel An Solidaire, version dégradé", "en": "Solidarity New Year, gradient version"}},
+      {"src": "images/affiches/nouvel-an-zigzag.webp", "alt": {"fr": "Nouvel An Solidaire, version zigzag", "en": "Solidarity New Year, zigzag version"}},
+    ],
+  },
+  {
     id: "tout-en-blanc",
     title: {"fr": "Soirée « Tout en blanc »", "en": "“All in white” party"},
     text: {"fr": "Soirée de célébration de la jeunesse de Kotto Bonamoussadi, 24 décembre 2026. Deux versions retenues, puis des essais de couleurs et de mises en page.", "en": "Celebration night by the Kotto Bonamoussadi youth, 24 December 2026. Two main versions, then colour and layout studies."},

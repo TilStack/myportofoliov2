@@ -72,6 +72,8 @@ const JOBS = [
 
 // Affiches (page /affiches) : un nom par fichier de assets-src/images/affiches/ (.jpg)
 const AFFICHES = [
+  'nouvel-an-degrade',
+  'nouvel-an-zigzag',
   'blanc-principal',
   'blanc-festival-or',
   'blanc-modele-1',

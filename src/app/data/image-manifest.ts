@@ -152,6 +152,24 @@ export const IMAGE_MANIFEST: Record<string, ImageInfo> = {
       1440
     ]
   },
+  "images/affiches/nouvel-an-degrade.webp": {
+    "w": 1440,
+    "h": 1800,
+    "widths": [
+      360,
+      720,
+      1440
+    ]
+  },
+  "images/affiches/nouvel-an-zigzag.webp": {
+    "w": 1440,
+    "h": 1800,
+    "widths": [
+      360,
+      720,
+      1440
+    ]
+  },
   "images/affiches/table-ronde.webp": {
     "w": 1440,
     "h": 1440,
