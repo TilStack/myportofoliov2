@@ -6,6 +6,7 @@
     @for (event of events; track event.id) {
       <section class="posters__event" [attr.aria-labelledby]="'event-' + event.id">
         <h2 [id]="'event-' + event.id" class="posters__event-title">{{ tr(event.title) }}</h2>
+        <p class="posters__date">{{ tr(event.created) }}</p>
         <p class="posters__text">{{ tr(event.text) }}</p>
         @if (event.ai) {
           <p class="posters__ai">{{ tr({ fr: 'Réalisé avec l’aide de l’IA', en: 'Made with the help of AI' }) }}</p>

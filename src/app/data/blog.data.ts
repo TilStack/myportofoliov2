@@ -147,5 +147,34 @@ const methode: BlogPost = {
   ],
 };
 
+const flyers: BlogPost = {
+  slug: 'flyers-pro-avec-l-ia-methode',
+  title: "Développeur, je livre aussi des flyers",
+  description: "Je suis développeur. Avec l'IA, je conçois aussi des flyers pour d'autres marchés, sans dépendre d'un designer. Trois demandes, trois résultats.",
+  date: '2026-12-12',
+  readTime: 1,
+  cover: {"src": "images/blog/flyers-couverture.webp", "alt": "Couverture : Mes flyers pro avec l'IA, avec le flyer Fashion show et la photo de l'auteur"},
+  ogImage: 'assets/og/blog/flyers.jpg',
+  blocks: [
+    {"type": "p", "content": [{"t": "Je suis "}, {"t": "développeur", "b": true}, {"t": ". 👨🏾‍💻 Mais un projet a souvent besoin d'une affiche, et je n'ai pas toujours un designer sous la main."}]},
+    {"type": "p", "content": [{"t": "Alors je conçois mes flyers avec l'IA, pour mes projets et pour d'autres marchés : événements, mode, associations. Voici trois demandes, et ce que j'ai livré. 👇"}]},
+    {"type": "h2", "content": [{"t": "🥂 Une soirée"}]},
+    {"type": "p", "content": [{"t": "La demande :", "b": true}, {"t": " annoncer la soirée « Tout en blanc » de la jeunesse de Kotto-Bonamoussadi, avec la date, le prix et le dress code visibles d'un coup d'œil."}]},
+    {"type": "img", "src": "images/blog/flyers-1-tout-en-blanc.webp", "alt": "Flyer de la Soirée Tout en blanc"},
+    {"type": "h2", "content": [{"t": "👗 Un défilé"}]},
+    {"type": "p", "content": [{"t": "La demande :", "b": true}, {"t": " donner envie de venir au Fashion show, présenter les 4 passages et indiquer où réserver."}]},
+    {"type": "img", "src": "images/blog/flyers-3-fashion-show.webp", "alt": "Flyer du Fashion show, numéros floutés"},
+    {"type": "h2", "content": [{"t": "🤝 Une collecte de dons"}]},
+    {"type": "p", "content": [{"t": "La demande :", "b": true}, {"t": " un appel aux dons pour le Centre d'accueil et d'observation de Bafoussam, qui dit quoi donner et avant quand."}]},
+    {"type": "img", "src": "images/blog/flyers-4-nouvel-an-solidaire-numeros-masques.webp", "alt": "Flyer de l’appel à collecte de dons Nouvel An solidaire, numéros floutés"},
+    {"type": "p", "content": [{"t": "Les visages de ce flyer sont générés par IA.", "i": true}]},
+    {"type": "h2", "content": [{"t": "⚙️ Comment je travaille"}]},
+    {"type": "ol", "items": [[{"t": "📝 "}, {"t": "Le brief d'abord", "b": true}, {"t": ", l'IA ensuite."}], [{"t": "💬 "}, {"t": "Un seul message", "b": true}, {"t": " par flyer."}], [{"t": "🎨 "}, {"t": "Des couleurs en 60 / 30 / 10.", "b": true}], [{"t": "👀 "}, {"t": "Je relis tout", "b": true}, {"t": " avant de livrer."}]]},
+    {"type": "p", "content": [{"t": "Les trois premières règles viennent du talk de Sophie Manuella Gnitedem au DevFest Douala 2026. Merci à elle ! 🙏🏾"}]},
+    {"type": "h2", "content": [{"t": "📩 Besoin d'un flyer ?"}]},
+    {"type": "p", "content": [{"t": "Envoie-moi ton événement, ta date et tes photos : "}, {"t": "contacte-moi", "href": "https://tilstack.me/contact"}, {"t": "."}]},
+  ],
+};
+
 /** Du plus récent au plus ancien : le premier est « à la une » sur /blog. */
-export const BLOG_POSTS: BlogPost[] = [methode, otadex];
+export const BLOG_POSTS: BlogPost[] = [flyers, methode, otadex];

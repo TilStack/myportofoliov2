@@ -47,6 +47,15 @@
             }
           }
         }
+
+        @if (views()) {
+          <p class="post__views" [title]="views() + (views() === 1 ? ' lecture' : ' lectures')">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z" /><circle cx="12" cy="12" r="3" />
+            </svg>
+            {{ views() }}<span class="sr-only">{{ views() === 1 ? ' lecture' : ' lectures' }}</span>
+          </p>
+        }
       </article>
     } @else {
       <h1>Article introuvable</h1>

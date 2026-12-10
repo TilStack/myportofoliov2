@@ -67,6 +67,14 @@ export class FirebaseService {
     })));
   }
 
+  /** Nombre de lectures d'un article ; ajoute d'abord 1 si `increment`. */
+  async articleViews(slug: string, increment: boolean): Promise<number> {
+    const { m, db } = await this.load();
+    const ref = m.doc(db, 'articleViews', slug);
+    if (increment) await m.setDoc(ref, { count: m.increment(1) }, { merge: true });
+    return (await m.getDoc(ref)).data()?.['count'] ?? 0;
+  }
+
   async add<T extends object>(collectionPath: string, data: T): Promise<string> {
     const { m, db } = await this.load();
     const ref = await m.addDoc(m.collection(db, collectionPath), clean(data));

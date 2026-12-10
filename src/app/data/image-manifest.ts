@@ -116,34 +116,7 @@ export const IMAGE_MANIFEST: Record<string, ImageInfo> = {
       1440
     ]
   },
-  "images/affiches/casting-deux-femmes.webp": {
-    "w": 1440,
-    "h": 1800,
-    "widths": [
-      360,
-      720,
-      1440
-    ]
-  },
-  "images/affiches/casting-duo.webp": {
-    "w": 1440,
-    "h": 1800,
-    "widths": [
-      360,
-      720,
-      1440
-    ]
-  },
   "images/affiches/casting-homme.webp": {
-    "w": 1440,
-    "h": 1800,
-    "widths": [
-      360,
-      720,
-      1440
-    ]
-  },
-  "images/affiches/casting-trio.webp": {
     "w": 1440,
     "h": 1800,
     "widths": [
@@ -197,6 +170,42 @@ export const IMAGE_MANIFEST: Record<string, ImageInfo> = {
     ]
   },
   "images/blog/couverture-otadex.webp": {
+    "w": 1600,
+    "h": 900,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "images/blog/flyers-1-tout-en-blanc.webp": {
+    "w": 1280,
+    "h": 1600,
+    "widths": [
+      480,
+      800,
+      1280
+    ]
+  },
+  "images/blog/flyers-3-fashion-show.webp": {
+    "w": 1280,
+    "h": 1600,
+    "widths": [
+      480,
+      800,
+      1280
+    ]
+  },
+  "images/blog/flyers-4-nouvel-an-solidaire-numeros-masques.webp": {
+    "w": 1280,
+    "h": 1600,
+    "widths": [
+      480,
+      800,
+      1280
+    ]
+  },
+  "images/blog/flyers-couverture.webp": {
     "w": 1600,
     "h": 900,
     "widths": [

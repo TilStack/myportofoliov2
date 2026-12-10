@@ -62,6 +62,11 @@ const JOBS = [
   { src: 'images/blog/methode-3-echecs.png', widths: [480, 800, 1280], q: 78 },
   { src: 'images/blog/methode-4-cles.png', widths: [480, 800, 1280], q: 78 },
   { src: 'images/blog/methode-5-cache.png', widths: [480, 800, 1280], q: 78 },
+  // Article de blog « flyers pro avec l'IA » (numéros déjà floutés)
+  { src: 'images/blog/flyers-couverture.png', widths: [480, 960, 1600], q: 78 },
+  { src: 'images/blog/flyers-1-tout-en-blanc.jpg', widths: [480, 800, 1280], q: 78 },
+  { src: 'images/blog/flyers-3-fashion-show.jpg', widths: [480, 800, 1280], q: 78 },
+  { src: 'images/blog/flyers-4-nouvel-an-solidaire-numeros-masques.jpg', widths: [480, 800, 1280], q: 78 },
   // Article de blog OTADEX (captures avec du texte : qualité un peu plus haute)
   { src: 'images/blog/couverture-otadex.png', widths: [480, 960, 1600], q: 78 },
   { src: 'images/blog/accueil-otadex.png', widths: [480, 800, 1068], q: 78 },
@@ -86,9 +91,6 @@ const AFFICHES = [
   'blanc-couleur-d',
   'blanc-couleur-e',
   'blanc-couleur-f',
-  'casting-duo',
-  'casting-deux-femmes',
-  'casting-trio',
   'casting-homme',
   'table-ronde',
 ];
@@ -131,7 +133,8 @@ for (const job of JOBS) {
 
 // Images de partage fournies déjà en 1200×630 : simple conversion JPEG.
 for (const [src, out] of [['images/blog/couverture-otadex-partage-1200x630.png', 'assets/og/blog/otadex.jpg'],
-  ['images/blog/methode-couverture.png', 'assets/og/blog/methode.jpg']]) {
+  ['images/blog/methode-couverture.png', 'assets/og/blog/methode.jpg'],
+  ['images/blog/flyers-couverture.png', 'assets/og/blog/flyers.jpg']]) {
   mkdirSync(dirname(join(PUBLIC, out)), { recursive: true });
   await sharp(join(SRC, src)).resize(1200, 630).jpeg({ quality: 84, mozjpeg: true }).toFile(join(PUBLIC, out));
   report.push({ file: out, kB: Math.round(statSync(join(PUBLIC, out)).size / 1024) });

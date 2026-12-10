@@ -35,6 +35,18 @@
   &__cover { width: 100%; margin-bottom: $space-8; }
   &__img { margin: $space-8 auto; max-height: 80svh; width: auto; border: 1px solid var(--color-border); }
 
+  // Compteur de lectures : volontairement discret, tout en bas de l'article
+  &__views {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: $space-2;
+    margin: $space-8 0 0;
+    font-size: $text-xs;
+    color: var(--color-text-muted);
+    opacity: 0.7;
+  }
+
   h2 {
     margin: $space-12 0 $space-4;
     font-family: $font-display;

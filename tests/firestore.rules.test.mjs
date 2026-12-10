@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
 import { setDoc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, doc, collection,
-         query, where, writeBatch, Timestamp } from 'firebase/firestore';
+         query, where, writeBatch, Timestamp, increment } from 'firebase/firestore';
 
 const ADMIN_UID = 'admin-uid-test';
 const source = readFileSync('firestore.rules', 'utf8');
@@ -142,6 +142,18 @@ await check('admin: supprime une coordonnée', () => assertSucceeds(deleteDoc(do
 await check('admin: ne peut pas écrire submitterEmail dans quotes', () => assertFails(addDoc(collection(admin, 'quotes'), validQuote({ status: 'approved', submitterEmail: 'a@b.c' }))));
 await check('admin: ne peut pas ajouter submitterEmail par update', () => assertFails(updateDoc(doc(admin, 'quotes/approved1'), { submitterEmail: 'a@b.c' })));
 await check('admin: autre collection toujours refusée', () => assertFails(setDoc(doc(admin, 'projects/p9'), { title: 'x' })));
+
+// ═════════════ Compteur de lectures ═════════════
+const views = (db, id = 'mon-article') => doc(db, 'articleViews', id);
+await check('vues: anon crée à 1', () => assertSucceeds(setDoc(views(anon), { count: increment(1) }, { merge: true })));
+await check('vues: anon ajoute 1', () => assertSucceeds(setDoc(views(anon), { count: increment(1) }, { merge: true })));
+await check('vues: anon lit le compteur', async () => assert.equal((await assertSucceeds(getDoc(views(anon)))).data().count, 2));
+await check('vues: ajouter 50 refusé', () => assertFails(setDoc(views(anon), { count: increment(50) }, { merge: true })));
+await check('vues: remettre à zéro refusé', () => assertFails(setDoc(views(anon), { count: 0 })));
+await check('vues: créer directement à 1000 refusé', () => assertFails(setDoc(views(anon, 'autre'), { count: 1000 })));
+await check('vues: champ en plus refusé', () => assertFails(setDoc(views(anon), { count: increment(1), x: 'y' }, { merge: true })));
+await check('vues: suppression refusée', () => assertFails(deleteDoc(views(anon))));
+await check('vues: liste de la collection refusée', () => assertFails(getDocs(collection(anon, 'articleViews'))));
 
 await testEnv.cleanup();
 

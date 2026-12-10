@@ -77,6 +77,17 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // ── Compteur de lectures des articles ────────────────────────────────────
+    // Un document par article (id = slug). Le public peut le lire et ajouter 1, rien d'autre.
+    match /articleViews/{slug} {
+      allow get:    if true;
+      allow create: if slug.matches('^[a-z0-9-]{1,100}$')
+                       && request.resource.data.keys().hasOnly(['count'])
+                       && request.resource.data.count == 1;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count'])
+                       && request.resource.data.count == resource.data.count + 1;
+    }
+
     // ── Citations ────────────────────────────────────────────────────────────
     // NB : une requête de liste n'est acceptée que si elle filtre elle-même sur
     // status == 'approved' (côté client : where('status', '==', 'approved')).
