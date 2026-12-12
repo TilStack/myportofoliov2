@@ -24,8 +24,24 @@ export const CATEGORY_KEYS: Record<ProjectCategory, string> = {
   skill: 'projects.catSkill',
 };
 
+/** Type affiché en pastille sur chaque projet : open source, personnel, premium (payant), gratuit… */
+export type ProjectBadge = 'open-source' | 'personal' | 'premium' | 'free' | 'team' | 'school' | 'skill' | 'archived';
+
+export const BADGE_KEY: Record<ProjectBadge, string> = {
+  'open-source': 'projects.badgeOpenSource',
+  personal: 'projects.badgePersonal',
+  premium: 'projects.badgePremium',
+  free: 'projects.badgeFree',
+  team: 'projects.badgeTeam',
+  school: 'projects.badgeSchool',
+  skill: 'projects.badgeSkill',
+  archived: 'projects.badgeArchived',
+};
+
 export interface Project {
   id: number;
+  /** Pastille de type. Sans valeur : déduite de la catégorie (voir `badgeOf`). `archived` : projet qui n'est plus en ligne. */
+  badge?: ProjectBadge;
   /** Catégorie d'affichage sur la page Projets. */
   category: ProjectCategory;
   /** Segment d'URL de la page détail : /projects/:slug */
@@ -35,7 +51,7 @@ export interface Project {
   /** Logo du projet (carré, fond blanc) : remplace le croquis sur la carte et la fenêtre. */
   logo?: string;
   company: string;
-  status: 'finished' | 'in-progress' | 'coming-soon' | 'on-play-store' | 'on-chariow' | 'on-github' | 'not-online';
+  status: 'finished' | 'in-progress' | 'coming-soon' | 'on-play-store' | 'on-chariow' | 'on-github' | 'not-online' | 'archived';
   /** Début du projet, « AAAA-MM » (affiché « Depuis … » sur la carte). Absent : rien n'est affiché. */
   startedAt?: string;
   tech: string[];
@@ -66,6 +82,7 @@ export const STATUS_KEY: Record<Project['status'], string> = {
   'on-chariow': 'projects.onChariow',
   'on-github': 'projects.onGithub',
   'not-online': 'projects.notOnline',
+  archived: 'projects.archived',
 };
 
 /** Statuts « terminé et disponible » : pastille fixe (pas la pastille animée des projets en cours). */
@@ -118,6 +135,21 @@ export const DANIEL: Contributor = {
 
 // TODO(israel): projets scolaires / d'enseignement (ex. projets d'étudiants encadrés) : aucun n'est renseigné, la
 // catégorie « school » reste donc masquée tant qu'elle est vide.
+/** Pastille d'un projet : celle indiquée, sinon déduite de la catégorie (un skill vendu sur Chariow est « premium »). */
+export function badgeOf(p: Project): ProjectBadge {
+  if (p.badge) return p.badge;
+  if (p.status === 'archived') return 'archived';
+  if (p.category === 'skill') return p.status === 'on-chariow' ? 'premium' : 'skill';
+  return p.category === 'personal' ? 'personal' : p.category === 'team' ? 'team' : 'school';
+}
+
+/** Clé de traduction de la plateforme, quand on la connaît (jamais devinée). */
+export function platformKey(p: Project): string | null {
+  if (p.playStoreUrl || p.status === 'on-play-store') return 'projects.platAndroid';
+  if (p.category === 'skill') return 'projects.platClaude';
+  return p.liveUrl ? 'projects.platWeb' : null;
+}
+
 /** Israel est l'auteur de chaque skill. */
 const SKILL_AUTHOR: Contributor = { ...ISRAEL, roleEn: 'Creator', roleFr: 'Créateur' };
 
@@ -129,7 +161,7 @@ export const PROJECTS: Project[] = [
     name: 'DOFA',
     icon: '🚗',
     company: 'Devpea',
-    status: 'finished',
+    status: 'archived',
     featured: true,
     tech: ['Flutter', 'Firebase', 'Dart'],
     descEn:
@@ -155,9 +187,9 @@ export const PROJECTS: Project[] = [
     name: 'Devpea Website',
     icon: '🌐',
     company: 'Devpea',
-    status: 'finished',
+    status: 'archived',
     tech: ['Angular', 'TypeScript'],
-    liveUrl: DEVPEA_URL,
+    // Le domaine devpea.com a expiré (vérifié le 2026-12-12) : plus de lien vers le site.
     descEn:
       'Showcase website presenting Devpea, a software development company based in Cameroon.',
     descFr:
@@ -176,7 +208,7 @@ export const PROJECTS: Project[] = [
     name: 'LEVEFLY',
     icon: '✈️',
     company: 'LEVEGI SARL',
-    status: 'in-progress',
+    status: 'archived',
     tech: ['Flutter', 'NestJS', 'PostgreSQL'],
     descEn:
       'Plane ticket reservation mobile app — starting with the African market.',
@@ -319,6 +351,25 @@ export const PROJECTS: Project[] = [
       "OuestInvest237 est une plateforme B2B qui met en relation les entreprises de la région de l'Ouest du Cameroun et les investisseurs (pilote : Bafoussam). Les entreprises publient un profil vérifié progressivement ; les investisseurs décrivent ce qu'ils recherchent, et la plateforme suggère des correspondances et facilite la prise de contact. Elle est construite en collaboration avec les entreprises et les investisseurs de la région. Elle est en cours de développement ; une version est déjà en ligne, mais son lien est privé et n'est pas diffusé publiquement.",
     contributors: [{ ...ISRAEL, roleEn: 'Developer', roleFr: 'Développeur' }],
     images: ['images/projects/ouestinvest-logo.webp'], // logo en attendant les vraies captures — TODO(israel)
+  },
+  {
+    id: 14,
+    slug: 'racines',
+    category: 'team',
+    name: 'Racines',
+    icon: '🌳',
+    company: 'TilStack',
+    status: 'in-progress',
+    startedAt: '2026-12',
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase'],
+    liveUrl: 'https://racines-henna.vercel.app',
+    descEn: 'Family tree web app for Cameroonian families: build, enrich and share your tree.',
+    descFr: "Application web d'arbres généalogiques pour les familles camerounaises : construire, enrichir et partager son arbre.",
+    detailEn:
+      'Racines is a web app that lets Cameroonian families build their family tree, enrich it with photos, handle multiple unions, and share it while keeping the privacy of living relatives. It is available in French and English. Built with Next.js, TypeScript and Tailwind CSS, with Supabase for the database, authentication and storage. The project is under active development.',
+    detailFr:
+      "Racines est une application web qui permet aux familles camerounaises de construire leur arbre généalogique, de l'enrichir avec des photos, de gérer les unions multiples et de le partager en protégeant la vie privée des personnes vivantes. Elle est disponible en français et en anglais. Développée avec Next.js, TypeScript et Tailwind CSS, avec Supabase pour la base de données, l'authentification et le stockage. Le projet est en cours de développement.",
+    contributors: [{ ...ISRAEL, roleEn: 'Developer', roleFr: 'Développeur' }],
   },
   // ── Skills Claude créés par Israel ──
   // Où trouver chaque skill : `liveUrl` + statut `on-chariow` / `on-github`, ou `not-online` tant qu'il n'est pas publié.

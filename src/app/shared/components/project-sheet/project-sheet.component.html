@@ -1,0 +1,146 @@
+@let p = project();
+
+<article class="sheet">
+  <header class="sheet__head">
+    <span class="sheet__logo" aria-hidden="true">
+      <app-project-icon [slug]="p.slug" [fallback]="p.icon" [size]="p.logo ? 56 : 38" [logo]="p.logo" [name]="'Logo ' + p.name" />
+    </span>
+    <div class="sheet__titles">
+      @if (level() === 'h1') { <h1 class="sheet__name">{{ p.name }}</h1> } @else { <h2 class="sheet__name">{{ p.name }}</h2> }
+      <div class="sheet__badges">
+        <span class="badge" [attr.data-kind]="badge()">{{ i18n.t(badgeKeys[badge()]) }}</span>
+        <span class="status" [class.status--done]="isDone()" [class.status--archived]="p.status === 'archived'">
+          <span class="status__dot" aria-hidden="true"></span>{{ i18n.t(statusKey[p.status]) }}
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <p class="sheet__lead">{{ short() }}</p>
+
+  @if (liveHost() || p.playStoreUrl || p.youtubeUrl) {
+    <p class="sheet__links">
+      @if (p.liveUrl && liveHost()) {
+        <a [href]="p.liveUrl" target="_blank" rel="noopener noreferrer">{{ liveHost() }}</a>
+      }
+      @if (p.playStoreUrl) {
+        <a [href]="p.playStoreUrl" target="_blank" rel="noopener noreferrer">{{ i18n.t('projects.playStore') }}</a>
+      }
+      @if (p.youtubeUrl) {
+        <a [href]="p.youtubeUrl" target="_blank" rel="noopener noreferrer">{{ i18n.t('projects.watchVideo') }}</a>
+      }
+    </p>
+  }
+
+  <hr class="sheet__rule" />
+
+  <section class="sheet__section">
+    <h3 class="sheet__label">{{ i18n.t('projects.about') }}</h3>
+    @for (t of paragraphs(); track $index) { <p class="sheet__text">{{ t }}</p> }
+  </section>
+
+  @if (p.tech.length) {
+    <section class="sheet__section">
+      <h3 class="sheet__label">{{ i18n.t('projects.stack') }}</h3>
+      <ul class="chips">
+        @for (t of p.tech; track t) { <li>{{ t }}</li> }
+      </ul>
+    </section>
+  }
+
+  @if (p.contributors.length) {
+    <section class="sheet__section">
+      <h3 class="sheet__label">{{ i18n.t('projects.contributors') }}</h3>
+      <ul class="team">
+        @for (c of p.contributors; track c.name) {
+          <li class="team__item">
+            @if (c.photoUrl) {
+              <img class="team__avatar" [src]="c.photoUrl" width="40" height="40" loading="lazy" [alt]="c.name" />
+            } @else {
+              <span class="team__avatar team__avatar--initials" aria-hidden="true">{{ c.initials }}</span>
+            }
+            <span class="team__who">
+              <span class="team__name">{{ c.name }}</span>
+              <span class="team__role">{{ role(c) }}</span>
+            </span>
+            @if (c.linkedinUrl) {
+              <a class="team__link" [href]="c.linkedinUrl" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'LinkedIn — ' + c.name">LinkedIn ↗</a>
+            }
+            @if (c.portfolioUrl) {
+              <a class="team__link" [href]="c.portfolioUrl" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Portfolio — ' + c.name">Portfolio ↗</a>
+            }
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  <section class="sheet__section">
+    <h3 class="sheet__label">{{ i18n.t('projects.infos') }}</h3>
+    <dl class="infos">
+      <div class="infos__card"><dt>{{ i18n.t('projects.infoStatus') }}</dt><dd>{{ i18n.t(statusKey[p.status]) }}</dd></div>
+      <div class="infos__card"><dt>{{ i18n.t('projects.infoCategory') }}</dt><dd>{{ i18n.t(categoryKeys[p.category]) }}</dd></div>
+      @if (platform(); as plat) {
+        <div class="infos__card"><dt>{{ i18n.t('projects.infoPlatform') }}</dt><dd>{{ i18n.t(plat) }}</dd></div>
+      }
+      @if (since()) {
+        <div class="infos__card"><dt>{{ i18n.t('projects.since') }}</dt><dd>{{ since() }}</dd></div>
+      }
+      <div class="infos__card"><dt>{{ i18n.t('projects.infoClient') }}</dt><dd>{{ p.company }}</dd></div>
+    </dl>
+
+    <div class="actions">
+      @if (p.liveUrl) {
+        <a class="btn btn--primary" [href]="p.liveUrl" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+          {{ i18n.t(linkKey[p.status] ?? 'projects.viewSite') }}
+        </a>
+      }
+      @if (p.playStoreUrl) {
+        <a class="btn" [class.btn--primary]="!p.liveUrl" [href]="p.playStoreUrl" target="_blank" rel="noopener noreferrer">{{ i18n.t('projects.playStore') }}</a>
+      }
+      @if (p.youtubeUrl) {
+        <a class="btn" [href]="p.youtubeUrl" target="_blank" rel="noopener noreferrer">{{ i18n.t('projects.watchVideo') }}</a>
+      }
+      @if (!p.liveUrl && !p.playStoreUrl && !p.youtubeUrl && p.status !== 'not-online') {
+        <span class="private">{{ i18n.t('projects.private') }}</span>
+      }
+      @if (p.playStoreQr) {
+        <figure class="qr">
+          <img [src]="p.playStoreQr" width="96" height="96" loading="lazy" [alt]="i18n.t('projects.scanAlt')" />
+          <figcaption>{{ i18n.t('projects.scanToInstall') }}</figcaption>
+        </figure>
+      }
+    </div>
+  </section>
+
+  @if (p.images?.length) {
+    <section class="sheet__section">
+      <h3 class="sheet__label">{{ i18n.t('projects.screenshots') }}</h3>
+      <ul class="shots">
+        @for (src of p.images; track src; let i = $index) {
+          @let shot = image(src);
+          <li>
+            <button type="button" class="shots__btn" (click)="zoomed.set(src)"
+                    [attr.aria-label]="'Agrandir capture ' + (i + 1) + ' — ' + p.name">
+              <img [src]="shot.src" [attr.srcset]="shot.srcsetUrls || null" sizes="(min-width: 768px) 280px, 50vw"
+                   [attr.width]="shot.width" [attr.height]="shot.height" loading="lazy" decoding="async"
+                   [alt]="'Capture ' + (i + 1) + ' — ' + p.name" />
+            </button>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  @if (offers()) { <app-project-offers [slug]="p.slug" /> }
+</article>
+
+@if (zoomed(); as src) {
+  <div class="zoom" role="dialog" aria-modal="true" aria-label="Image agrandie" (click)="zoomed.set(null)">
+    <button type="button" class="zoom__close" aria-label="Fermer">✕</button>
+    <img [src]="src" [alt]="'Vue agrandie — ' + p.name" />
+  </div>
+}

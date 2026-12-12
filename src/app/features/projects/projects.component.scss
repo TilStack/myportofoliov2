@@ -166,6 +166,8 @@
     margin-bottom: $space-5;
   }
 
+  &__badge { margin-left: auto; white-space: nowrap; }
+
   &__since {
     display: inline-flex;
     align-items: center;
@@ -220,14 +222,14 @@
   &__header {
     width: 100%;
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: $space-3;
-    margin-bottom: $space-2;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: $space-3;
   }
 
   &__name {
+    min-height: calc(2 * 1.3em); // deux lignes réservées : les cartes d'une même rangée restent alignées
+    line-height: 1.3;
     font-size: $text-base;
     font-weight: $font-bold;
     color: var(--color-text);
@@ -237,7 +239,6 @@
     font-size: $text-xs;
     font-weight: $font-medium;
     color: var(--color-text-muted);
-    white-space: nowrap;
   }
 
   // ── description ──
@@ -278,6 +279,7 @@
     justify-content: space-between;
     gap: $space-3;
     margin-top: auto;
+    min-height: 2.6em; // statut sur une ou deux lignes : le pied de carte garde la même hauteur
   }
 
   // ── status badge ──
@@ -305,6 +307,7 @@
     flex-shrink: 0;
 
     .pcard__status--wip & { animation: pulseDot 2s infinite; background: $color-accent; }
+    .pcard__status--archived & { background: #94a3b8; }
   }
 
   // ── open hint ──
@@ -358,10 +361,9 @@
 
 
 // =====================================================
-// MODAL
+// MODAL (la fiche est dans app-project-sheet)
 // =====================================================
 .pmodal {
-  // ── backdrop ──
   &__backdrop {
     position: fixed;
     inset: 0;
@@ -377,27 +379,17 @@
     animation: backdropIn 220ms $ease-out-cubic both;
   }
 
-  // ── modal card ──
   &__card {
     position: relative;
     width: 100%;
-    max-width: 660px;
+    max-width: 760px;
     background: var(--color-bg);
     border-radius: $radius-2xl;
-    overflow: hidden;
     box-shadow: $shadow-xl, 0 0 0 1px var(--color-border);
     margin-bottom: $space-16;
     animation: modalIn 260ms $ease-out-cubic both;
-
-    // scrollbar inside card on small screens
-    &::-webkit-scrollbar { width: 4px; }
-    &::-webkit-scrollbar-thumb {
-      background: var(--color-border);
-      border-radius: $radius-full;
-    }
   }
 
-  // ── close button ──
   &__close {
     position: absolute;
     top: $space-4;
@@ -405,353 +397,26 @@
     z-index: 10;
     width: 36px;
     height: 36px;
-    border-radius: $radius-md;
+    border-radius: 50%;
     @include flex-center;
-    background: rgba(0, 0, 0, 0.35);
-    color: #fff;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
     transition: background $transition-fast;
 
-    &:hover { background: rgba(0, 0, 0, 0.55); }
+    &:hover { background: var(--color-border); }
   }
 
-  // ── hero banner ──
-  &__hero {
-    position: relative;
-    height: 220px;
-    background: linear-gradient(
-      145deg,
-      $color-primary 0%,
-      color.adjust($color-primary, $lightness: -4%) 100%
-    );
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
+  &__sheet { padding: $space-10 $space-6 $space-8; @media (min-width: 640px) { padding: $space-12 $space-10 $space-10; } }
 
-  &__hero-grid {
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(circle, rgba(255, 222, 89, 0.12) 1px, transparent 1px);
-    background-size: 28px 28px;
-    pointer-events: none;
-  }
-
-  &__hero-status {
-    position: absolute;
-    top: $space-4;
-    left: $space-5;
-    display: inline-flex;
-    align-items: center;
-    gap: $space-2;
-    padding: $space-1 $space-3;
-    border-radius: $radius-full;
-    font-size: $text-xs;
-    font-weight: $font-semibold;
-    background: rgba(0, 0, 0, 0.35);
-    color: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(4px);
-
-    &--done { background: rgba(34, 197, 94, 0.2); color: #86efac; }
-    &--wip  { background: rgba(255, 222, 89, 0.2); color: $color-accent; }
-  }
-
-  &__status-dot {
-    display: block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: currentColor;
-    flex-shrink: 0;
-
-    .pmodal__hero-status--wip & { animation: pulseDot 2s infinite; }
-  }
-
-  &__hero-icon {
-    color: #fff;
-    line-height: 1;
-    filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.4));
-    position: relative;
-    z-index: 1;
-    margin-bottom: $space-4;
-  }
-
-  &__hero-pills {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: $space-2;
-    padding-inline: $space-6;
-  }
-
-  &__hero-pill {
-    padding: 2px $space-3;
-    border-radius: $radius-full;
-    font-size: $text-xs;
-    font-weight: $font-semibold;
-    background: rgba(255, 255, 255, 0.12);
-    color: rgba(255, 255, 255, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    backdrop-filter: blur(4px);
-  }
-
-  // ── content area ──
-  &__content {
-    padding: $space-6 $space-6 $space-8;
-
-    @include sm { padding: $space-8 $space-10 $space-10; }
-  }
-
-  // ── title row ──
-  &__title-row {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: $space-4;
-    margin-bottom: $space-5;
-  }
-
-  &__name {
-    font-family: $font-display;
-    font-size: clamp($text-xl, 4vw, $text-2xl);
-    font-weight: $font-black;
-    color: var(--color-text);
-    line-height: 1.2;
-    margin-bottom: $space-1;
-  }
-
-  &__company {
-    font-size: $text-sm;
-    color: var(--color-text-muted);
-    font-weight: $font-medium;
-  }
-
-  // ── full description ──
   &__detail-link {
     display: inline-block;
-    margin-bottom: $space-3;
+    margin: $space-8 auto 0;
     font-size: $text-sm;
     font-weight: $font-semibold;
     color: var(--color-accent-text);
-    text-decoration: none;
-
-    &:hover { text-decoration: underline; }
-  }
-
-  &__desc {
-    font-size: $text-base;
-    color: var(--color-text-muted);
-    line-height: 1.85;
-    margin-bottom: 0;
-  }
-
-  // ── divider ──
-  &__divider {
-    height: 1px;
-    background: var(--color-border);
-    margin-block: $space-6;
-  }
-
-  // ── sections ──
-  &__section {
-    margin-bottom: 0;
-
-    &--links { margin-bottom: 0; }
-  }
-
-  &__section-title {
-    display: flex;
-    align-items: center;
-    gap: $space-2;
-    font-size: $text-xs;
-    font-weight: $font-bold;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-text-muted);
-    margin-bottom: $space-4;
-  }
-
-  &__section-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 2px;
-    background: $color-accent;
-    flex-shrink: 0;
-    display: inline-block;
-  }
-
-  // ── tech tags in modal ──
-  &__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: $space-2;
-  }
-
-  &__tag {
-    padding: $space-1 $space-3;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: $radius-full;
-    font-size: $text-xs;
-    font-weight: $font-semibold;
-    color: var(--color-text);
-    transition: border-color $transition-fast, background $transition-fast;
-
-    &:hover {
-      border-color: $color-accent;
-      background: rgba($color-accent, 0.06);
-    }
-  }
-
-  // ── links ──
-  &__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: $space-3;
-    align-items: center;
-  }
-
-  &__btn {
-    display: inline-flex;
-    align-items: center;
-    gap: $space-2;
-    padding: $space-3 $space-5;
-    border-radius: $radius-lg;
-    font-size: $text-sm;
-    font-weight: $font-semibold;
-    text-decoration: none;
-    transition: opacity $transition-fast, transform $transition-fast;
-
-    &:hover { opacity: 0.85; transform: translateY(-1px); }
-
-    &--youtube {
-      background: #ff0000;
-      color: #fff;
-    }
-
-    &--primary {
-      background: $color-primary;
-      color: #fff;
-
-      [data-theme='dark'] & {
-        background: rgba(255, 255, 255, 0.1);
-        border: 1px solid var(--color-border);
-        color: var(--color-text);
-      }
-    }
-  }
-
-  &__private {
-    display: inline-flex;
-    align-items: center;
-    gap: $space-2;
-    font-size: $text-sm;
-    color: var(--color-text-muted);
-    padding: $space-3 $space-5;
-    border: 1px dashed var(--color-border);
-    border-radius: $radius-lg;
   }
 }
-
-
-// =====================================================
-// CONTRIBUTORS
-// =====================================================
-.pmodal__contributors {
-  display: flex;
-  flex-direction: column;
-  gap: $space-4;
-}
-
-.contributor {
-  display: flex;
-  align-items: center;
-  gap: $space-4;
-  padding: $space-4;
-  border-radius: $radius-xl;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-
-  // ── Avatar wrap (photo or initials) ──
-  &__avatar-wrap {
-    flex-shrink: 0;
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    overflow: hidden;
-    @include flex-center;
-    font-size: $text-base;
-    font-weight: $font-black;
-    font-family: $font-display;
-
-    &--primary {
-      background: $color-primary;
-      color: $color-accent;
-    }
-
-    &--accent {
-      background: $color-accent;
-      color: $color-primary;
-    }
-  }
-
-  &__photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    display: block;
-
-    // Company logos: keep them fully visible
-    .contributor__avatar-wrap--accent & {
-      object-fit: contain;
-      background: #fff;
-      padding: 4px;
-    }
-  }
-
-  &__initials {
-    line-height: 1;
-  }
-
-  // ── Info block ──
-  &__info {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    flex: 1;
-    min-width: 0;
-  }
-
-  &__name {
-    font-size: $text-sm;
-    font-weight: $font-semibold;
-    color: var(--color-text);
-    @include text-truncate;
-  }
-
-  &__role {
-    font-size: $text-xs;
-    color: var(--color-text-muted);
-  }
-
-  &__linkedin {
-    display: inline-flex;
-    align-items: center;
-    gap: $space-1;
-    margin-top: $space-1;
-    font-size: $text-xs;
-    color: #0a66c2;
-    font-weight: $font-semibold;
-    transition: opacity $transition-fast;
-
-    &:hover { opacity: 0.8; }
-  }
-}
-
 
 // =====================================================
 // ANIMATIONS
@@ -764,105 +429,4 @@
 @keyframes modalIn {
   from { opacity: 0; transform: translateY(32px) scale(0.96); }
   to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-// =====================================================
-// MODAL — IMAGE GALLERY
-// =====================================================
-.pmodal__gallery {
-  display: flex;
-  flex-direction: column;
-  gap: $space-3;
-}
-
-.pmodal__gallery-main {
-  border-radius: $radius-lg;
-  overflow: hidden;
-  background: #0d1117;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 220px;
-  max-height: 480px;
-}
-
-.pmodal__gallery-img {
-  width: 100%;
-  max-height: 480px;
-  object-fit: contain;
-  display: block;
-  border-radius: $radius-md;
-}
-
-.pmodal__gallery-thumbs {
-  display: flex;
-  gap: $space-2;
-  flex-wrap: wrap;
-}
-
-.pmodal__gallery-thumb {
-  width: 64px;
-  height: 48px;
-  border-radius: $radius-md;
-  overflow: hidden;
-  border: 2px solid transparent;
-  background: #0d1117;
-  transition: border-color $transition-fast;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  img { width: 100%; height: 100%; object-fit: contain; display: block; }
-
-  &.active { border-color: $color-accent; }
-  &:hover  { border-color: rgba(255, 222, 89, 0.5); }
-}
-
-// =====================================================
-// MODAL — CONTACT CTA
-// =====================================================
-.pmodal__contact-cta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: $space-3;
-  padding: $space-5 $space-6;
-  background: linear-gradient(135deg, rgba(20,33,61,0.06) 0%, rgba(255,222,89,0.08) 100%);
-  border-radius: $radius-lg;
-  margin: $space-4 0 $space-2;
-  border: 1px solid var(--color-border);
-
-  @include md {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-}
-
-.pmodal__contact-cta-text {
-  font-size: $text-sm;
-  color: var(--color-text-muted);
-  line-height: 1.55;
-  flex: 1;
-}
-
-.pmodal__contact-cta-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: $space-2;
-  padding: $space-2 $space-5;
-  background: $color-primary;
-  color: $color-accent;
-  font-size: $text-sm;
-  font-weight: $font-semibold;
-  border-radius: $radius-full;
-  white-space: nowrap;
-  transition: background $transition-fast, transform $transition-fast;
-  flex-shrink: 0;
-
-  &:hover {
-    background: color.adjust($color-primary, $lightness: 6%);
-    transform: translateY(-1px);
-  }
 }

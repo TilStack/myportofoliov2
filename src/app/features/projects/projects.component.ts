@@ -1,17 +1,17 @@
 import { PresenterComponent } from '../../shared/components/presenter/presenter.component';
-import { NgOptimizedImage } from '@angular/common';
 import { Component, HostListener, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FadeOnScrollDirective } from '../../shared/directives/fade-on-scroll.directive';
 import { I18nService } from '../../core/services/i18n.service';
-import { CATEGORY_KEYS, Contributor, STATUS_KEY, LINK_KEY, DONE_STATUSES, VISIBLE_PROJECTS, Project, ProjectCategory } from '../../data/projects.data';
+import { BADGE_KEY, badgeOf, CATEGORY_KEYS, Contributor, STATUS_KEY, LINK_KEY, DONE_STATUSES, VISIBLE_PROJECTS, Project, ProjectCategory } from '../../data/projects.data';
+import { ProjectSheetComponent } from '../../shared/components/project-sheet/project-sheet.component';
 import { ProjectIconComponent } from '../../shared/components/project-icon/project-icon.component';
 import { responsiveImage } from '../../shared/utils/responsive-image';
 
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [RouterLink, NgOptimizedImage, FadeOnScrollDirective, ProjectIconComponent, PresenterComponent],
+  imports: [RouterLink, FadeOnScrollDirective, ProjectIconComponent, ProjectSheetComponent, PresenterComponent],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.scss',
 })
@@ -21,6 +21,8 @@ export class ProjectsComponent {
   readonly i18n = inject(I18nService);
   readonly statusKey = STATUS_KEY;
   readonly linkKey = LINK_KEY;
+  readonly badgeKeys = BADGE_KEY;
+  readonly badge = badgeOf;
   readonly done = (status: Project['status']) => DONE_STATUSES.includes(status);
   readonly projects = VISIBLE_PROJECTS;
 

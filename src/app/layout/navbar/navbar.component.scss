@@ -110,6 +110,78 @@
     }
   }
 
+  // --- Menu « Plus » ---
+  &__more { position: relative; }
+
+  &__more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px $space-3;
+    font-size: $text-sm;
+    font-weight: $font-medium;
+    color: var(--color-text-muted);
+    border-radius: $radius-full;
+    transition: color $transition-fast, background $transition-fast;
+
+    &:hover, &.active { color: var(--color-text); background: var(--color-surface); }
+  }
+
+  &__more-chevron { transition: transform $transition-fast; }
+  &__more-btn[aria-expanded='true'] &__more-chevron { transform: rotate(180deg); }
+
+  &__more-menu {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: -40px;
+    z-index: 60;
+    width: 400px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-1;
+    padding: $space-3;
+    border-radius: $radius-xl;
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 18px 40px -12px rgba(20, 33, 61, 0.25);
+    // Toujours présent dans le HTML (référencement), invisible tant que le menu est fermé.
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+    transition: opacity 160ms $ease-out-cubic, transform 160ms $ease-out-cubic, visibility 160ms;
+
+    &.is-open { visibility: visible; opacity: 1; transform: none; pointer-events: auto; }
+  }
+
+  &__more-item {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-3;
+    padding: $space-3;
+    border-radius: $radius-lg;
+    text-decoration: none;
+    color: var(--color-text);
+    transition: background $transition-fast;
+
+    &:hover, &.active { background: var(--color-surface); color: var(--color-text); }
+    &::after, &::before { display: none; }
+  }
+
+  &__more-icon {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    @include flex-center;
+    border-radius: $radius-md;
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  &__more-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  &__more-title { font-size: $text-sm; font-weight: $font-bold; }
+  &__more-desc { font-size: $text-xs; line-height: 1.35; color: var(--color-text-muted); }
+
   // --- Actions ---
   &__actions {
     display: flex;
@@ -222,3 +294,4 @@
   from { opacity: 0; transform: translateX(-10px); }
   to   { opacity: 1; transform: translateX(0); }
 }
+
