@@ -355,10 +355,10 @@ export const PROJECTS: Project[] = [
   {
     id: 14,
     slug: 'racines',
-    category: 'team',
+    category: 'personal',
     name: 'Racines',
     icon: '🌳',
-    company: 'TilStack',
+    company: 'Personal',
     status: 'in-progress',
     startedAt: '2026-12',
     tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase'],
