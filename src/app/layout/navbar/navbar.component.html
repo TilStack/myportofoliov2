@@ -3,7 +3,16 @@
 
     <!-- Logo -->
     <a routerLink="/" class="navbar__logo"  aria-label="TilStack — Home">
-      <span class="navbar__logo-dot" aria-hidden="true"></span>
+      <span class="navbar__logo-mark">
+        <span class="navbar__logo-dot" aria-hidden="true"></span>
+        @if (seasons.season() === 'noel') {
+          <svg class="navbar__logo-hat" width="22" height="18" viewBox="0 0 22 18" aria-hidden="true">
+            <path d="M3 13C4 5 10 1 15 3c3 1 4 4 4 7l-2-2c-1 2-2 4-2 5Z" fill="#dc2626" />
+            <rect x="1" y="12" width="16" height="4.5" rx="2.2" fill="#fff" stroke="#cbd5e1" stroke-width="0.8" />
+            <circle cx="19" cy="11" r="2.6" fill="#fff" stroke="#cbd5e1" stroke-width="0.8" />
+          </svg>
+        }
+      </span>
       <span class="navbar__logo-wordmark">
         <span class="navbar__logo-til">Til</span><span class="navbar__logo-stack">Stack</span>
       </span>

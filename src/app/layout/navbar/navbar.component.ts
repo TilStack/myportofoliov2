@@ -2,6 +2,7 @@ import { Component, HostListener, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { ThemeService } from '../../core/services/theme.service';
+import { SeasonService } from '../../core/services/season.service';
 import { I18nService } from '../../core/services/i18n.service';
 
 interface NavLink {
@@ -21,6 +22,7 @@ export class NavbarComponent {
   themeService = inject(ThemeService);
   i18n         = inject(I18nService);
   private router = inject(Router);
+  seasons        = inject(SeasonService);
 
   scrolled  = signal(false);
 

@@ -488,6 +488,14 @@ export const IMAGE_MANIFEST: Record<string, ImageInfo> = {
       1200
     ]
   },
+  "images/projects/racines-1.webp": {
+    "w": 1280,
+    "h": 800,
+    "widths": [
+      640,
+      1280
+    ]
+  },
   "images/tech_lead.webp": {
     "w": 1280,
     "h": 720,

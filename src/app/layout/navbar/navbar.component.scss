@@ -62,6 +62,16 @@
     animation: logoDot 500ms $ease-out-cubic both;
   }
 
+  &__logo-mark { position: relative; display: inline-flex; }
+
+  // Bonnet de Noël posé sur le logo (décembre)
+  &__logo-hat {
+    position: absolute;
+    top: -9px;
+    left: -7px;
+    rotate: -16deg;
+  }
+
   // Wordmark container
   &__logo-wordmark {
     font-family: $font-display;

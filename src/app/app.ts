@@ -4,6 +4,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { filter, take } from 'rxjs/operators';
 import { NavbarComponent } from './layout/navbar/navbar.component';
 import { FooterComponent } from './layout/footer/footer.component';
+import { SeasonDecorComponent } from './shared/components/season-decor/season-decor.component';
 import { BackToTopComponent } from './shared/components/back-to-top/back-to-top.component';
 import { ThemeService } from './core/services/theme.service';
 import { ScrollAnimationService } from './core/services/scroll-animation.service';
@@ -12,7 +13,7 @@ import { ChessSpotlightService } from './core/services/chess-spotlight.service';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, NavbarComponent, FooterComponent, BackToTopComponent],
+  imports: [CommonModule, RouterOutlet, NavbarComponent, FooterComponent, BackToTopComponent, SeasonDecorComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

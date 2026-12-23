@@ -1,0 +1,60 @@
+@use '../../../../assets/styles/variables' as *;
+
+.decor {
+  position: fixed;
+  inset: 0;
+  z-index: $z-overlay;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 6px;
+  border-top: 1.5px solid #14532d;
+
+  &__light {
+    width: 7px;
+    height: 10px;
+    border-radius: 50% 50% 60% 60%;
+    background: #dc2626;
+    animation: twinkle 2.4s ease-in-out infinite;
+
+    &:nth-child(4n + 2) { background: #f59e0b; animation-delay: 0.6s; }
+    &:nth-child(4n + 3) { background: #16a34a; animation-delay: 1.2s; }
+    &:nth-child(4n)     { background: #2563eb; animation-delay: 1.8s; }
+
+    // Petit écran : une ampoule sur deux, pour ne pas tasser la guirlande.
+    @media (max-width: 640px) { &:nth-child(n + 21) { display: none; } }
+  }
+}
+
+.snow__flake {
+  position: absolute;
+  top: -5vh;
+  line-height: 1;
+  color: #7db4e8;
+  opacity: 0.55;
+  animation: fall linear infinite;
+
+  :host-context([data-theme='dark']) & { color: #fff; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+
+@keyframes fall {
+  to { transform: translate(var(--drift, 0px), 112vh) rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+  .garland__light { animation: none; }
+}

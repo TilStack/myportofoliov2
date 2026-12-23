@@ -44,6 +44,7 @@ const JOBS = [
   { src: 'images/projects/dofa_capture2.jpg', widths: [320, 576], q: 72 },
   { src: 'images/projects/dofa_capture3.jpg', widths: [320, 576], q: 72 },
   { src: 'images/projects/dofa_capture4.jpg', widths: [320, 576], q: 72 },
+  { src: 'images/projects/racines-1.png', widths: [640, 1280], q: 80, og: 'racines' },
   { src: 'images/projects/devpea-1.jpg', widths: [640, 1200], q: 74, og: 'devpea-website' },
   { src: 'images/projects/levefly-1.png', widths: [400], q: 80, og: 'levefly' },
   { src: 'images/projects/cagnotte-1.png', widths: [640, 1200], q: 74, og: 'mycagnotte' },

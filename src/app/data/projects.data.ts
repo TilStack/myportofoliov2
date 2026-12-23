@@ -162,7 +162,6 @@ export const PROJECTS: Project[] = [
     icon: '🚗',
     company: 'Devpea',
     status: 'archived',
-    featured: true,
     tech: ['Flutter', 'Firebase', 'Dart'],
     descEn:
       'Highway code learning platform — free, ad-free, accessible to all. Available on PlayStore and AppStore.',
@@ -363,6 +362,7 @@ export const PROJECTS: Project[] = [
     startedAt: '2026-12',
     tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase'],
     liveUrl: 'https://racines-henna.vercel.app',
+    featured: true,
     descEn: 'Family tree web app for Cameroonian families: build, enrich and share your tree.',
     descFr: "Application web d'arbres généalogiques pour les familles camerounaises : construire, enrichir et partager son arbre.",
     detailEn:
@@ -370,6 +370,7 @@ export const PROJECTS: Project[] = [
     detailFr:
       "Racines est une application web qui permet aux familles camerounaises de construire leur arbre généalogique, de l'enrichir avec des photos, de gérer les unions multiples et de le partager en protégeant la vie privée des personnes vivantes. Elle est disponible en français et en anglais. Développée avec Next.js, TypeScript et Tailwind CSS, avec Supabase pour la base de données, l'authentification et le stockage. Le projet est en cours de développement.",
     contributors: [{ ...ISRAEL, roleEn: 'Developer', roleFr: 'Développeur' }],
+    images: ['images/projects/racines-1.webp'],
   },
   // ── Skills Claude créés par Israel ──
   // Où trouver chaque skill : `liveUrl` + statut `on-chariow` / `on-github`, ou `not-online` tant qu'il n'est pas publié.

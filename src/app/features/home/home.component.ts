@@ -1,6 +1,7 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { SeasonService } from '../../core/services/season.service';
 import { I18nService } from '../../core/services/i18n.service';
 import { ButtonComponent } from '../../shared/components/button/button.component';
 import { FadeOnScrollDirective } from '../../shared/directives/fade-on-scroll.directive';
@@ -27,6 +28,13 @@ interface HeroPose {
 })
 export class HomeComponent {
   i18n = inject(I18nService);
+  private seasons = inject(SeasonService);
+
+  /** Salutation du héros : vœux en saison, formule habituelle sinon. */
+  greetingKey(): string {
+    const season = this.seasons.season();
+    return season === 'noel' ? 'hero.greetingNoel' : season === 'nouvel-an' ? 'hero.greetingNewYear' : 'hero.greeting';
+  }
 
   /**
    * Poses du personnage (héros). La première est l'élément LCP de l'accueil (priority). Pour ajouter une pose :

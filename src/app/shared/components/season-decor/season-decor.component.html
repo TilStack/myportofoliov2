@@ -1,0 +1,21 @@
+@if (seasons.season(); as season) {
+  <div class="decor" aria-hidden="true">
+    <div class="garland">
+      @for (l of lights; track l) { <span class="garland__light"></span> }
+    </div>
+    @if (season === 'noel') {
+      <div class="snow">
+        @for (f of flakes; track $index) {
+          <span
+            class="snow__flake"
+            [style.left.%]="f.left"
+            [style.font-size.px]="f.size"
+            [style.animation-duration.s]="f.duration"
+            [style.animation-delay.s]="f.delay"
+            [style.--drift.px]="f.drift"
+          >❄</span>
+        }
+      </div>
+    }
+  </div>
+}

@@ -40,6 +40,8 @@ const EN: Translations = {
   },
   hero: {
     greeting:   "Hello, I'm",
+    greetingNoel: "🎄 Merry Christmas! I'm",
+    greetingNewYear: "✨ Happy New Year! I'm",
     alias:      'But you can call me',
     role:       'Full-Stack Developer · AI-Powered · Educator',
     cta:        'Download CV',
@@ -59,7 +61,7 @@ const EN: Translations = {
     clickClose:   'Click to close',
     // Featured projects
     featuredTitle: 'Featured Projects',
-    featuredSub:   'A few things I\'ve shipped, from mobile to web.',
+    featuredSub:   'My most recent projects, from mobile to web.',
     // Page preview section
     latestQuote:   'My latest quote',
     contactCard:   "Let's Connect",
@@ -402,6 +404,8 @@ const FR: Translations = {
   },
   hero: {
     greeting:   'Bonjour, je suis',
+    greetingNoel: '🎄 Joyeux Noël ! Je suis',
+    greetingNewYear: '✨ Bonne année ! Je suis',
     alias:      'Mais vous pouvez m\'appeler',
     role:       'Développeur Full-Stack · IA & Enseignement',
     cta:        'Télécharger le CV',
@@ -421,7 +425,7 @@ const FR: Translations = {
     clickClose:   'Cliquer pour fermer',
     // Projets phares
     featuredTitle: 'Projets phares',
-    featuredSub:   'Quelques réalisations, du mobile au web.',
+    featuredSub:   'Mes projets les plus récents, du mobile au web.',
     // Page preview section
     latestQuote:   'Ma dernière citation',
     contactCard:   'Prenons contact',
