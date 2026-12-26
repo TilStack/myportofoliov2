@@ -261,49 +261,6 @@
   }
 }
 
-// ===== BANDEAU TECHNOLOGIES =====
-.stack-strip {
-  padding-block: $space-8;
-  border-block: 1px solid var(--color-border);
-
-  &__label {
-    margin: 0 0 $space-5;
-    text-align: center;
-    font-size: $text-xs;
-    font-weight: $font-semibold;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-  }
-
-  &__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: $space-3 $space-8;
-  }
-
-  &__item {
-    display: inline-flex;
-    align-items: center;
-    gap: $space-2;
-    font-size: $text-sm;
-    font-weight: $font-semibold;
-    color: var(--color-text-muted);
-  }
-
-  &__logo {
-    width: 22px;
-    height: 22px;
-    background: var(--c);
-    -webkit-mask: var(--logo) center / contain no-repeat;
-    mask: var(--logo) center / contain no-repeat;
-  }
-}
-
 // ===== CITATION (accueil) =====
 .moodboard {
   &__cta-link {
@@ -408,19 +365,8 @@
 }
 
 // ===== ALTERNANCE DES FONDS =====
-// Rythme de la page : fond de page → bandeau teinté (projets) → fond de page → dégradé doré très léger (citation)
-// → fond de page (Cameroun, sans couleur) → marine (appel à l'action).
+// Rythme de la page : fond de page (héros) → dégradé doré très léger (citation) → marine (appel à l'action).
 // Les bandes teintées ont un filet fin en haut et en bas : les sections restent nettement séparées sans bloc sombre.
-app-featured-projects,
-app-shop-section {
-  display: block;
-}
-
-app-featured-projects {
-  background: var(--color-surface);
-  border-block: 1px solid var(--color-border);
-}
-
 .moodboard {
   background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 11%, var(--color-bg)) 0%, var(--color-bg) 100%);
 }

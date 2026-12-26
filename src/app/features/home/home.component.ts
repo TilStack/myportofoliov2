@@ -5,11 +5,8 @@ import { SeasonService } from '../../core/services/season.service';
 import { I18nService } from '../../core/services/i18n.service';
 import { ButtonComponent } from '../../shared/components/button/button.component';
 import { FadeOnScrollDirective } from '../../shared/directives/fade-on-scroll.directive';
-import { ShopSectionComponent } from '../../shared/components/shop-section/shop-section.component';
 import { IconComponent } from '../../shared/components/icon/icon.component';
-import { TECH_LOGOS } from '../../data/skills.data';
 import { FEATURED_QUOTE } from '../quotes/featured-quote';
-import { FeaturedProjectsComponent } from './featured-projects/featured-projects.component';
 
 interface HeroPose {
   src: string;
@@ -22,7 +19,7 @@ interface HeroPose {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, NgOptimizedImage, ButtonComponent, FadeOnScrollDirective, ShopSectionComponent, IconComponent, FeaturedProjectsComponent],
+  imports: [RouterLink, NgOptimizedImage, ButtonComponent, FadeOnScrollDirective, IconComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
@@ -48,10 +45,6 @@ export class HomeComponent {
   /** Pose affichée. */
   readonly pose = signal(0);
   private lastPointer = 'mouse';
-
-  /** Bandeau des technologies sous le héros : logos réels (public/images/tech). */
-  readonly stack = ['Flutter', 'Angular', 'TypeScript', 'Dart', 'FastAPI', 'Python', 'NestJS', 'Firebase', 'Docker', 'Claude']
-    .map(name => ({ name, file: TECH_LOGOS[name].file, color: TECH_LOGOS[name].color }));
 
   /** Citation mise en avant sur l'accueil (partagée avec /quotes). */
   readonly featuredQuote = FEATURED_QUOTE;

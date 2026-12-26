@@ -103,9 +103,9 @@ await check('products.data.ts : 3 produits Chariow lus (nom, URL, prix, prix bar
   assert.deepEqual(products.map(p => p.id), ['prd_1bt9cd', 'prd_ehy1y5', 'prd_t6xzuw62']);
   for (const p of products) { assert.equal(p.url, `https://store.tilstack.me/${p.id}`); assert.ok(p.compareAt > p.amount); }
 });
-await check('accueil : Person + WebSite + un Product par produit', () => {
+await check('accueil : Person + WebSite, sans produit', () => {
   const types = ldOf(home).map(o => o['@type']).sort();
-  assert.deepEqual(types, ['Person', 'Product', 'Product', 'Product', 'WebSite']);
+  assert.deepEqual(types, ['Person', 'WebSite']);
   const person = ldOf(home).find(o => o['@type'] === 'Person');
   assert.equal(person.name, 'TIENTCHEU Israel');
   assert.equal(person.alternateName, 'TilStack');
@@ -115,7 +115,7 @@ await check('accueil : Person + WebSite + un Product par produit', () => {
   assert.ok(person.jobTitle && person.sameAs.length >= 4);
 });
 const boutique = pages.find(p => p.route === '/boutique');
-for (const page of [home, boutique]) {
+for (const page of [boutique]) {
   await check(`${page.route} : JSON-LD Product = produits, prix, devise, stock et URL ; tout est visible dans la page`, () => {
     const ps = ldOf(page).filter(o => o['@type'] === 'Product');
     assert.equal(ps.length, products.length);
@@ -135,7 +135,7 @@ for (const page of [home, boutique]) {
   });
 }
 await check('aucun Product ni prix dans le JSON-LD des autres pages', () => {
-  for (const p of pages.filter(p => !['/', '/boutique'].includes(p.route))) assert.ok(!p.ld.join('').match(/"(Product|offers|price|priceCurrency|lowPrice)"/), p.route);
+  for (const p of pages.filter(p => p.route !== '/boutique')) assert.ok(!p.ld.join('').match(/"(Product|offers|price|priceCurrency|lowPrice)"/), p.route);
 });
 await check('/boutique : h1, description, produits en liste avec CTA', () => {
   assert.match(boutique.html, /<h1[^>]*>\s*Boutique\s*<\/h1>/);

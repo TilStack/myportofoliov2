@@ -7,7 +7,7 @@ export const routes: Routes = [
     path: '',
     loadComponent: () =>
       import('./features/home/home.component').then((m) => m.HomeComponent),
-    data: { seo: SEO.home, jsonLd: [personSchema(), websiteSchema(), ...productSchemas()] },
+    data: { seo: SEO.home, jsonLd: [personSchema(), websiteSchema()] },
   },
   {
     path: 'about',
