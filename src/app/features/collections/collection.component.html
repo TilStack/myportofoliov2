@@ -1,0 +1,61 @@
+<main class="container collection">
+  @if (collection(); as c) {
+    <a class="collection__back" routerLink="/projects">← {{ i18n.t('collections.back') }}</a>
+
+    <header class="collection__header">
+      <span class="collection__icon" aria-hidden="true">{{ c.icon }}</span>
+      <div>
+        <h1 class="collection__title">{{ pick(c.nameFr, c.nameEn) }}</h1>
+        <p class="collection__desc">{{ pick(c.descFr, c.descEn) }}</p>
+      </div>
+    </header>
+
+    <ul class="collection__grid" role="list">
+      @for (p of c.projects; track p.id; let first = $first) {
+        <li class="ccard">
+          <div class="ccard__media">
+            @if (p.images?.length) {
+              @let img = image(p.images![0]);
+              <img [ngSrc]="img.src" [width]="img.width" [height]="img.height"
+                   [priority]="first" sizes="(min-width: 768px) 480px, 100vw" [alt]="p.name" />
+            } @else {
+              <app-project-icon [slug]="p.slug" [fallback]="p.icon" [size]="72" [logo]="p.logo" [name]="'Logo ' + p.name" />
+            }
+          </div>
+          <div class="ccard__body">
+            <div class="ccard__head">
+              <h2 class="ccard__name">{{ p.name }}</h2>
+              <span class="badge" [attr.data-kind]="badge(p)">{{ i18n.t(badgeKeys[badge(p)]) }}</span>
+            </div>
+            <p class="ccard__desc">{{ pick(p.descFr, p.descEn) }}</p>
+            <p class="ccard__status">{{ i18n.t(statusKey[p.status]) }}</p>
+            <div class="ccard__actions">
+              <a class="ccard__more" [routerLink]="['/projects', p.slug]">{{ i18n.t('projects.viewDetail') }} →</a>
+              @if (p.liveUrl) {
+                <a class="ccard__go" [href]="p.liveUrl" target="_blank" rel="noopener">{{ i18n.t(action(p, c.slug)) }} ↗</a>
+              }
+            </div>
+          </div>
+        </li>
+      }
+    </ul>
+
+    @if (c.slug === 'mes-jeux') {
+      <section class="bgames" aria-labelledby="bgames-title">
+        <h2 class="bgames__title" id="bgames-title">{{ i18n.t('collections.bibludoGames') }}</h2>
+        <ul class="bgames__list" role="list">
+          @for (g of bibludoGames; track g.fr) {
+            <li class="bgames__item" [class.is-live]="g.url">
+              <span>{{ pick(g.fr, g.en) }}</span>
+              @if (g.url) {
+                <a [href]="g.url" target="_blank" rel="noopener">{{ i18n.t('collections.play') }} ↗</a>
+              } @else {
+                <em>{{ i18n.t('collections.soon') }}</em>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  }
+</main>

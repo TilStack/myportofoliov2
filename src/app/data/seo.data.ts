@@ -1,6 +1,7 @@
 import { SeoConfig } from '../core/services/seo.service';
 import { BlogPost } from './blog.data';
 import { IMAGE_MANIFEST } from './image-manifest';
+import { Collection } from './collections.data';
 import { Project } from './projects.data';
 import { SITE_NAME } from './site.data';
 import { absoluteUrl } from './structured-data';
@@ -78,6 +79,10 @@ export const SEO = {
 export function projectImage(project: Project): string | undefined {
   const first = project.images?.[0];
   return first && first in IMAGE_MANIFEST ? absoluteUrl(`assets/og/projects/${project.slug}.jpg`) : undefined;
+}
+
+export function collectionSeo(c: Collection): SeoConfig {
+  return { title: titled(c.nameFr), description: c.descFr, path: `/collections/${c.slug}` };
 }
 
 export function projectSeo(project: Project): SeoConfig {

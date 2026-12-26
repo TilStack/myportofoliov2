@@ -31,6 +31,11 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'collections/:slug',
+    loadComponent: () =>
+      import('./features/collections/collection.component').then((m) => m.CollectionComponent),
+  },
+  {
     path: 'boutique',
     loadComponent: () =>
       import('./features/boutique/boutique.component').then((m) => m.BoutiqueComponent),

@@ -168,6 +168,10 @@ const EN: Translations = {
     faithRef:   'Philippians 4:13',
     faithDesc:  'My faith is the foundation of everything I do. It shapes how I build, how I lead, and how I serve — striving for excellence because excellence honours God.',
   },
+  collections: {
+    title: 'Collections', badge: 'Collection', items: 'projects', back: 'Back to projects',
+    play: 'Play', visit: 'Visit the site', soon: 'Coming soon', bibludoGames: 'Games in Bibludo',
+  },
   projects: {
     quickView:    'Quick view',
     presenter:    'Here is what I have built.',
@@ -531,6 +535,10 @@ const FR: Translations = {
     faithVerse: '« Je puis tout par celui qui me fortifie. »',
     faithRef:   'Philippiens 4:13',
     faithDesc:  'Ma foi est le fondement de tout ce que je fais. Elle guide ma façon de construire, de diriger et de servir — en visant l\'excellence, parce que l\'excellence honore Dieu.',
+  },
+  collections: {
+    title: 'Collections', badge: 'Collection', items: 'projets', back: 'Retour aux projets',
+    play: 'Jouer', visit: 'Voir le site', soon: 'Bientôt', bibludoGames: 'Les jeux de Bibludo',
   },
   projects: {
     quickView:    'Aperçu rapide',

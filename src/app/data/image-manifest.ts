@@ -410,6 +410,30 @@ export const IMAGE_MANIFEST: Record<string, ImageInfo> = {
       256
     ]
   },
+  "images/projects/ardoise-1.webp": {
+    "w": 1280,
+    "h": 908,
+    "widths": [
+      640,
+      1280
+    ]
+  },
+  "images/projects/bibludo-1.webp": {
+    "w": 1280,
+    "h": 800,
+    "widths": [
+      640,
+      1280
+    ]
+  },
+  "images/projects/bulletin-de-paie-1.webp": {
+    "w": 1280,
+    "h": 800,
+    "widths": [
+      640,
+      1280
+    ]
+  },
   "images/projects/cagnotte-1.webp": {
     "w": 1200,
     "h": 689,

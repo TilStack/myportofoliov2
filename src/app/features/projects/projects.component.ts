@@ -1,6 +1,7 @@
 import { PresenterComponent } from '../../shared/components/presenter/presenter.component';
 import { Component, HostListener, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { COLLECTIONS } from '../../data/collections.data';
 import { FadeOnScrollDirective } from '../../shared/directives/fade-on-scroll.directive';
 import { I18nService } from '../../core/services/i18n.service';
 import { BADGE_KEY, badgeOf, CATEGORY_KEYS, Contributor, STATUS_KEY, LINK_KEY, DONE_STATUSES, VISIBLE_PROJECTS, Project, ProjectCategory } from '../../data/projects.data';
@@ -25,6 +26,7 @@ export class ProjectsComponent {
   readonly badge = badgeOf;
   readonly done = (status: Project['status']) => DONE_STATUSES.includes(status);
   readonly projects = VISIBLE_PROJECTS;
+  readonly collections = COLLECTIONS;
 
   /** Filtre actif : toutes les catégories ou une seule. */
   readonly filter = signal<'all' | ProjectCategory>('all');

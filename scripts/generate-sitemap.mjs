@@ -44,6 +44,7 @@ const PROJECT_SOURCES = [`${APP}/features/projects/project-detail`, `${APP}/data
 const today = new Date().toISOString().slice(0, 10);
 function lastmod(route) {
   const paths = route.startsWith('/projects/') ? PROJECT_SOURCES
+    : route.startsWith('/collections/') ? [`${APP}/features/collections`, `${APP}/data/collections.data.ts`, `${APP}/data/projects.data.ts`]
     : route.startsWith('/blog/') ? [`${APP}/features/blog`, `${APP}/data/blog.data.ts`]
     : SOURCES[route] ?? [APP];
   try {

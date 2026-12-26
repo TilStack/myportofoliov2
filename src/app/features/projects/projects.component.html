@@ -27,6 +27,40 @@
       </div>
     }
 
+    @if (filter() === 'all') {
+      <section class="projects-group" aria-labelledby="cat-collections">
+        <h2 class="projects-group__title" id="cat-collections">{{ i18n.t('collections.title') }}</h2>
+        <ul class="projects-grid" role="list">
+          @for (c of collections; track c.slug; let i = $index) {
+            <li class="pcard fade-up" appFadeOnScroll [delay]="i * 80" [style.--tilt]="tilt(i)">
+              <div class="pcard__top">
+                <div class="pcard__icon pcard__icon--emoji" aria-hidden="true">{{ c.icon }}</div>
+                <span class="pcard__badge badge" data-kind="skill">{{ i18n.t('collections.badge') }}</span>
+              </div>
+              <div class="pcard__header">
+                <h3 class="pcard__name">
+                  <a class="pcard__link" [routerLink]="['/collections', c.slug]">{{ i18n.lang() === 'fr' ? c.nameFr : c.nameEn }}</a>
+                </h3>
+              </div>
+              <p class="pcard__desc">{{ i18n.lang() === 'fr' ? c.descFr : c.descEn }}</p>
+              <div class="stack">
+                @for (p of c.projects.slice(0, 4); track p.id) {
+                  <span class="stack__item" aria-hidden="true">
+                    @if (p.logo || p.images?.length) {
+                      <img [src]="p.logo ?? p.images![0]" [alt]="p.name" loading="lazy" width="36" height="36" />
+                    } @else {
+                      {{ p.icon }}
+                    }
+                  </span>
+                }
+                <span class="stack__n">{{ c.projects.length }} {{ i18n.t('collections.items') }}</span>
+              </div>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
     @for (g of visibleGroups(); track g.cat) {
       <section class="projects-group" [attr.aria-labelledby]="'cat-' + g.cat">
         <h2 class="projects-group__title" [id]="'cat-' + g.cat">{{ i18n.t(categoryKeys[g.cat]) }}</h2>
