@@ -170,7 +170,8 @@ const EN: Translations = {
   },
   collections: {
     title: 'Collections', badge: 'Collection', items: 'projects', back: 'Back to projects',
-    play: 'Play', visit: 'Visit the site', soon: 'Coming soon', bibludoGames: 'Games in Bibludo',
+    play: 'Play', visit: 'Visit the site', soon: 'Coming soon', bibludoGames: 'Games in Bibludo', newYear: 'Opens January 1st',
+    bibludoNote: 'Free, in six languages. The Android app is coming soon to the Play Store.',
   },
   projects: {
     quickView:    'Quick view',
@@ -538,7 +539,8 @@ const FR: Translations = {
   },
   collections: {
     title: 'Collections', badge: 'Collection', items: 'projets', back: 'Retour aux projets',
-    play: 'Jouer', visit: 'Voir le site', soon: 'Bientôt', bibludoGames: 'Les jeux de Bibludo',
+    play: 'Jouer', visit: 'Voir le site', soon: 'Bientôt', bibludoGames: 'Les jeux de Bibludo', newYear: 'Le 1er janvier',
+    bibludoNote: 'Gratuits, en six langues. L’application Android arrive bientôt sur le Play Store.',
   },
   projects: {
     quickView:    'Aperçu rapide',

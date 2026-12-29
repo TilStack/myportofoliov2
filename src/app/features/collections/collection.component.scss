@@ -37,7 +37,8 @@
 
   &__body { display: flex; flex-direction: column; flex: 1; gap: $space-3; padding: $space-6; }
   &__head { display: flex; align-items: center; justify-content: space-between; gap: $space-3; }
-  &__name { font-size: $text-lg; font-weight: $font-bold; color: var(--color-text); }
+  &__logo { flex-shrink: 0; width: 36px; height: 36px; border-radius: 9px; background: #fff; object-fit: contain; }
+  &__name { margin-right: auto; font-size: $text-lg; font-weight: $font-bold; color: var(--color-text); }
   &__desc { flex: 1; font-size: $text-sm; line-height: 1.65; color: var(--color-text-muted); }
   &__status { font-size: $text-xs; font-weight: $font-semibold; color: var(--color-accent-text); }
   &__actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: $space-3; }
@@ -48,15 +49,18 @@
 .bgames {
   margin-top: $space-16;
 
-  &__title { font-family: $font-display; font-size: $text-2xl; font-weight: $font-bold; color: var(--color-text); margin-bottom: $space-6; }
-  &__list { list-style: none; display: grid; gap: $space-3; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
-  &__item {
+  &__head { display: flex; align-items: center; gap: $space-4; margin-bottom: $space-6; }
+  &__logo { border-radius: 14px; }
+  &__title { font-family: $font-display; font-size: $text-2xl; font-weight: $font-bold; color: var(--color-text); }
+  &__note { font-size: $text-sm; color: var(--color-text-muted); }
+  &__list { list-style: none; display: grid; gap: $space-4; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  &__item { overflow: hidden; border: 1px solid var(--color-border); border-radius: $radius-lg; background: var(--color-card-bg); }
+  &__img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: right center; }
+  &__foot {
     display: flex; align-items: center; justify-content: space-between; gap: $space-3;
-    padding: $space-3 $space-4; border: 1px dashed var(--color-border); border-radius: $radius-lg;
-    font-size: $text-sm; color: var(--color-text);
+    padding: $space-3 $space-4; font-size: $text-sm; font-weight: $font-semibold; color: var(--color-text);
 
-    em { font-style: normal; font-size: $text-xs; color: var(--color-text-muted); }
-    a { font-size: $text-xs; font-weight: $font-bold; color: var(--color-accent-text); }
-    &.is-live { border-style: solid; border-color: var(--color-accent); }
+    em { font-style: normal; font-size: $text-xs; font-weight: $font-normal; text-align: right; color: var(--color-text-muted); }
+    a { flex-shrink: 0; font-size: $text-xs; font-weight: $font-bold; color: var(--color-accent-text); }
   }
 }

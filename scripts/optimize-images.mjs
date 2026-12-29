@@ -39,6 +39,9 @@ const JOBS = [
   // Logos des contributeurs
   { src: 'images/projects/devpea_logo.jpeg', widths: [100], q: 82 },
   { src: 'images/projects/levegi_logo.jpg', widths: [96, 192], q: 82 },
+  // Logos officiels des projets (repris de leurs dépôts)
+  ...['bibludo', 'racines', 'bulletin-de-paie', 'kairos', 'ardoise', 'levefly']
+    .map(n => ({ src: `images/logos/${n}.png`, widths: [128], q: 90 })),
   // Captures de projets
   { src: 'images/projects/dofa_capture1.jpg', widths: [320, 576], q: 72, og: 'dofa' },
   { src: 'images/projects/dofa_capture2.jpg', widths: [320, 576], q: 72 },

@@ -349,6 +349,48 @@ export const IMAGE_MANIFEST: Record<string, ImageInfo> = {
       1280
     ]
   },
+  "images/logos/ardoise.webp": {
+    "w": 128,
+    "h": 128,
+    "widths": [
+      128
+    ]
+  },
+  "images/logos/bibludo.webp": {
+    "w": 128,
+    "h": 128,
+    "widths": [
+      128
+    ]
+  },
+  "images/logos/bulletin-de-paie.webp": {
+    "w": 128,
+    "h": 128,
+    "widths": [
+      128
+    ]
+  },
+  "images/logos/kairos.webp": {
+    "w": 128,
+    "h": 128,
+    "widths": [
+      128
+    ]
+  },
+  "images/logos/levefly.webp": {
+    "w": 128,
+    "h": 128,
+    "widths": [
+      128
+    ]
+  },
+  "images/logos/racines.webp": {
+    "w": 128,
+    "h": 128,
+    "widths": [
+      128
+    ]
+  },
   "images/mentor.webp": {
     "w": 1280,
     "h": 720,

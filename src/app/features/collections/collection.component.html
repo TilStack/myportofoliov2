@@ -24,6 +24,9 @@
           </div>
           <div class="ccard__body">
             <div class="ccard__head">
+              @if (p.logo && p.images?.length) {
+                <img class="ccard__logo" [src]="p.logo" [alt]="'Logo ' + p.name" width="36" height="36" loading="lazy" />
+              }
               <h2 class="ccard__name">{{ p.name }}</h2>
               <span class="badge" [attr.data-kind]="badge(p)">{{ i18n.t(badgeKeys[badge(p)]) }}</span>
             </div>
@@ -42,16 +45,25 @@
 
     @if (c.slug === 'mes-jeux') {
       <section class="bgames" aria-labelledby="bgames-title">
-        <h2 class="bgames__title" id="bgames-title">{{ i18n.t('collections.bibludoGames') }}</h2>
+        <div class="bgames__head">
+          <img class="bgames__logo" src="images/logos/bibludo.webp" alt="Logo Bibludo" width="56" height="56" />
+          <div>
+            <h2 class="bgames__title" id="bgames-title">{{ i18n.t('collections.bibludoGames') }}</h2>
+            <p class="bgames__note">{{ i18n.t('collections.bibludoNote') }}</p>
+          </div>
+        </div>
         <ul class="bgames__list" role="list">
-          @for (g of bibludoGames; track g.fr) {
-            <li class="bgames__item" [class.is-live]="g.url">
-              <span>{{ pick(g.fr, g.en) }}</span>
-              @if (g.url) {
-                <a [href]="g.url" target="_blank" rel="noopener">{{ i18n.t('collections.play') }} ↗</a>
-              } @else {
-                <em>{{ i18n.t('collections.soon') }}</em>
-              }
+          @for (g of bibludoGames; track g.id) {
+            <li class="bgames__item">
+              <img class="bgames__img" [src]="gameImage(g)" [alt]="pick(g.fr, g.en)" width="320" height="180" loading="lazy" />
+              <div class="bgames__foot">
+                <span>{{ pick(g.fr, g.en) }}</span>
+                @if (released(g)) {
+                  <a [href]="gameUrl(g.id)" target="_blank" rel="noopener">{{ i18n.t('collections.play') }} ↗</a>
+                } @else {
+                  <em>{{ i18n.t('collections.newYear') }}</em>
+                }
+              </div>
             </li>
           }
         </ul>

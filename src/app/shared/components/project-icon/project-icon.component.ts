@@ -107,6 +107,63 @@ let nextId = 0;
             <path d="M37 18h3.500a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H39v5l-6-5H22a2 2 0 0 1-2-2v-1.5" />
           </g>
         }
+        @case ('fj-game') {
+          <!-- deux cartes à jouer -->
+          <path class="marker" d="M20 12h18v27H20z" />
+          <g [attr.filter]="filterRef">
+            <path d="M20 11h17a2 2 0 0 1 2 2v25a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2V13a2 2 0 0 1 2-2z" />
+            <path d="M18 37L8 34.500a2 2 0 0 1-1.4-2.400L12 12a2 2 0 0 1 2.400-1.400L18 11.5" />
+            <path d="M28.500 19v13M24 23.500h9" />
+          </g>
+        }
+        @case ('mbolo') {
+          <!-- bulle de parole et cartes : apprendre une langue -->
+          <path class="marker" d="M10 12h28v19H22l-8 7v-7h-4z" />
+          <g [attr.filter]="filterRef">
+            <path d="M9 9h30a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H23l-10 8v-8H9a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3z" />
+            <path d="M15 27l5-13 5 13M16.800 22.500h6.400" />
+            <path d="M29 19h7M29 24h5" />
+          </g>
+        }
+        @case ('remotion-video-studio') {
+          <!-- clap de cinéma -->
+          <path class="marker" d="M8 22h32v17H8z" />
+          <g [attr.filter]="filterRef">
+            <path d="M7 20h34v18a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" />
+            <path d="M7 20L6 13.500l32.500-6 1.200 6.500L7 20z" />
+            <path d="M13 12l4 5.500M22 10.500l4 5.500M31 9l4 5.500" />
+            <path d="M20 25.500v9l8-4.500z" />
+          </g>
+        }
+        @case ('retouche-photo-pro') {
+          <!-- appareil photo -->
+          <path class="marker" d="M9 19h30v18H9z" />
+          <g [attr.filter]="filterRef">
+            <path d="M7 16h8l3-5h12l3 5h8a2 2 0 0 1 2 2v19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V18a2 2 0 0 1 2-2z" />
+            <circle cx="24" cy="27" r="8" />
+            <circle cx="24" cy="27" r="3" />
+            <path d="M36.500 21h.1" stroke-width="3" />
+          </g>
+        }
+        @case ('flyer-pro') {
+          <!-- affiche épinglée avec une étoile -->
+          <path class="marker" d="M13 12h22v27H13z" />
+          <g [attr.filter]="filterRef">
+            <path d="M11 8h26a1 1 0 0 1 1 1v32a1 1 0 0 1-1 1H11a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" />
+            <path d="M24 14l2.2 4.6 5 .7-3.600 3.5.9 5-4.500-2.400-4.500 2.400.9-5-3.600-3.500 5-.7z" />
+            <path d="M16 33h16M19 37h10" />
+          </g>
+        }
+        @case ('correction-examens-info') {
+          <!-- copie corrigée -->
+          <path class="marker" d="M12 12h22v27H12z" />
+          <g [attr.filter]="filterRef">
+            <path d="M10 6h19l9 9v26a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" />
+            <path d="M29 6v9h9" />
+            <path d="M15 19h10M15 25h16" />
+            <path d="M17 33l4.500 4.500L32 29" />
+          </g>
+        }
         @default {
           <text x="24" y="31" text-anchor="middle" font-size="22" stroke="none" fill="currentColor">{{ fallback() }}</text>
         }

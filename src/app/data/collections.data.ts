@@ -44,18 +44,37 @@ export const COLLECTIONS: Collection[] = [
   },
 ].filter((c) => c.projects.length > 0);
 
-/** Catalogue de Bibludo (repris de son dépôt, lib/jeux.ts). `url` absente : jeu pas encore sorti. */
-export const BIBLUDO_GAMES: { fr: string; en: string; url?: string }[] = [
-  { fr: 'Quiz biblique', en: 'Bible quiz', url: 'https://bibludo.vercel.app/jeux/quiz' },
-  { fr: 'Mots mêlés', en: 'Word search' },
-  { fr: 'Qui suis-je ?', en: 'Who am I?' },
-  { fr: 'Mots croisés', en: 'Crossword' },
-  { fr: 'Memory de l’arche', en: 'Ark memory' },
-  { fr: 'Vrai ou faux', en: 'True or false' },
-  { fr: 'Verset à trous', en: 'Fill in the verse' },
-  { fr: 'Les livres en ordre', en: 'Books in order' },
-  { fr: 'Labyrinthe du désert', en: 'Desert maze' },
-  { fr: 'La frise de la Bible', en: 'Bible timeline' },
-  { fr: 'Qui a dit ça ?', en: 'Who said that?' },
-  { fr: 'Les voyages de Paul', en: 'Paul’s journeys' },
+/** Ouverture du « Voyage du pèlerin » : 1er janvier 2027 à minuit au Cameroun (lib/jeux.ts de Bibludo). */
+const NOUVEL_AN = Date.UTC(2026, 11, 31, 23);
+
+export const BIBLUDO_URL = 'https://bibludo.tilstack.me';
+
+/**
+ * Catalogue de Bibludo (repris de son dépôt : lib/jeux.ts, textes/ et public/decors/).
+ * `from` : date d'ouverture ; `translated` : l'illustration contient des mots (un fichier par langue).
+ */
+export const BIBLUDO_GAMES: { id: string; fr: string; en: string; from?: number; translated?: boolean }[] = [
+  { id: 'pelerin', fr: 'Le voyage du pèlerin', en: 'The Pilgrim’s Progress', from: NOUVEL_AN },
+  { id: 'quiz', fr: 'Quiz biblique', en: 'Bible quiz' },
+  { id: 'mots-meles', fr: 'Mots mêlés', en: 'Word search', translated: true },
+  { id: 'qui-suis-je', fr: 'Qui suis-je ?', en: 'Who am I?' },
+  { id: 'mots-croises', fr: 'Mots croisés', en: 'Crossword', translated: true },
+  { id: 'pierres', fr: 'Pierres vivantes', en: 'Living Stones' },
+  { id: 'memory', fr: 'Memory de l’arche', en: 'Ark memory game' },
+  { id: 'vrai-faux', fr: 'Vrai ou faux', en: 'True or false' },
+  { id: 'verset-a-trous', fr: 'Verset à trous', en: 'Fill in the verse' },
+  { id: 'livres', fr: 'Les livres en ordre', en: 'Books in order' },
+  { id: 'labyrinthe', fr: 'Labyrinthe du désert', en: 'Desert maze' },
+  { id: 'frise', fr: 'La frise de la Bible', en: 'Bible timeline' },
+  { id: 'qui-a-dit', fr: 'Qui a dit ça ?', en: 'Who said it?' },
+  { id: 'voyages-paul', fr: 'Les voyages de Paul', en: 'Paul’s journeys' },
+  { id: 'mot-du-jour', fr: 'Le mot du jour', en: 'Word of the day' },
+  { id: 'arche', fr: 'Charge l’arche', en: 'Load the ark' },
+  { id: 'maison', fr: 'La maison sainte', en: 'The holy house' },
+  { id: 'jericho', fr: 'Les murs de Jéricho', en: 'The walls of Jericho' },
+  { id: 'visee', fr: 'Vise juste !', en: 'Take Aim!' },
+  { id: 'peche', fr: 'La pêche miraculeuse', en: 'The great catch' },
+  { id: 'couronne', fr: 'Vers la couronne', en: 'Race for the crown' },
+  { id: 'ballons', fr: 'Éclate les ballons', en: 'Pop the balloons' },
+  { id: 'deviner', fr: 'Fais-moi deviner', en: 'Guess my word' },
 ];
